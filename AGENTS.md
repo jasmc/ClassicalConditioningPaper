@@ -1,5 +1,13 @@
 # Manuscript instructions
 
+The Windows D:\ drive and the physical paper raw-data HDD are permanently read-only, including mount aliases. Read evidence there or copy it out. Keep every generated file, rename, move and deletion off that drive.
+
+On the author's Windows PC, consume current figure packages through F:\Analysis + Paper and current processed data through F:\Analysis + Paper\Processed Data. The Analysis checkout owns the PC cutover manifest. JOAQUIM retains older material pending review.
+
+Before the first durable write, choose the physical destination from the sibling Analysis checkout's [output routing table](../Analysis/docs/project-maintenance/structure.md#routing-generated-outputs). Keep active manuscript inputs in Paper and record the producing Paper revision when registering an export through Analysis's chat-artifact-review skill.
+
+For current numerical statements and data-bearing artwork, verify the processed inputs against Analysis's 4 December 2026 pipeline change and applicable 5 December refinements. Record older results as historical and flag missing producer lineage.
+
 Start at `main.tex` and follow its active inputs under `sections/`. Its bibliography command loads `main.bib`. Preserve manual changes and draft placeholders.
 
 ClassicalConditioning owns scientific definitions, results and scoped figure selections. The same project can be named Analysis on another computer. Use the supplied analysis checkout when provided; otherwise inspect the sibling ClassicalConditioning or Analysis checkout. Confirm the project from its figure index, Methods and selection records. Resolve ambiguity before attributing a claim. Missing evidence leaves the claim unverified.
