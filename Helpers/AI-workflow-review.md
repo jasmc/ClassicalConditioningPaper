@@ -34,7 +34,7 @@ For pairing, the library covered all but Valente, found in both web searches. Bo
 
 ### Citation checks to preserve
 
-The two services agreed on all four DOI checks. These were targeted records, not a random sample. The Introduction uses prose citations. This tests bibliography records without assuming a specific TeX binding. Flag mismatches for a separate author-directed review. Never substitute by author and year alone.
+These are historical test inputs at Manuscript revision `7f62d73`. The two services agreed on all four targeted DOI checks. The Introduction then used prose citations. For corrected records, active citation bindings and unresolved identities, see the [citation review](Citation-review.md). Never substitute by author and year alone.
 
 | Record in main.bib | Resolution by DOI | Verdict |
 |---|---|---|
