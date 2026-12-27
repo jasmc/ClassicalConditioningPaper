@@ -2,6 +2,10 @@
 
 Use the [outline](outline.md) for reading order and [one record per subject](../../Analysis/docs/project-maintenance/analysis-and-paper.md#one-record-per-subject) for new material. These questions remain open. No proposal here authorizes changing a measure, cohort, figure or conclusion.
 
+## Discussion sources
+
+For learning, vigor, the trace gap and timing, open the [thesis discussion points](<../../Paper Figures/Workspace/Shared Studies/studies/thesis-discussion/study.md>). Check each interpretation against the [current topic guide and evidence](../../Analysis/docs/paper/review.md) before drafting. Keep new scientific questions with their existing topic.
+
 ## Drafting pause
 
 The author deferred the two full narratives until the figures are finished. Review the [primary figure pages](../sections/10-figure-legends.tex) and [exploratory v09 pages](../variants/delay-trace/sections/10-figure-legends.tex) with the same provisional prose. See the [evidence map](outline.md#figure-questions). The pre-draft text, manual notes and older methods remain available at Manuscript `c744621`.
