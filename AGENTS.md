@@ -47,7 +47,7 @@ Run from the Manuscript root with Python 3.10+ and Git. On this PC use `..\Analy
 | `python -B scripts/overleaf.py --commit <full-commit-id>` | List active inputs from a Git commit without contacting Overleaf. Use literal braced TeX paths and explicit figure extensions. |
 | `python -B scripts/test-workflow.py` | Exercise hooks against disposable local repositories under `build/checks/`. No network access is needed. |
 
-Verify `git config --get core.hooksPath` returns `.githooks` on each checkout. Inspect the hooks before enabling them with `git config --local core.hooksPath .githooks`. Keep both executable in Git. The [commit hook](.githooks/pre-commit) runs [the staged check](scripts/check.py) and blocks violations anywhere in the index. The push hook repeats the check on the outgoing main commit. A checkout of an older branch uses its older hooks.
+Verify `git config --get core.hooksPath` returns `.githooks` on each checkout. Inspect the hooks before enabling them with `git config --local core.hooksPath .githooks`. Keep both executable in Git. The [commit hook](.githooks/pre-commit) runs [the staged check](scripts/check.py) and blocks violations anywhere in the index. The push hook repeats the check on the outgoing main commit.
 
 ## Review and release
 
@@ -59,6 +59,6 @@ The author adopted the Current Biology working layout on 27 December 2026. It us
 
 Direct all builds under `build/` and check for stray files. Report missing optional draft figures. At release, verify all required graphics, references, citations, export provenance and the rendered PDF. The local formatter supports articles and books. Check other entry types before adding them to the bibliography.
 
-An authorized local `main` push to `origin/main` triggers Overleaf sync before GitHub accepts the push. Use `develop` for ongoing work. A request to edit or build does not authorize a push. Before pushing, inspect the [hook](.githooks/pre-push), [sync script](scripts/overleaf.py), tools, exact commit, path casing and remote changes. Only active TeX inputs, bibliography, necessary dependencies and selected graphics may transfer.
+An authorized local `main` push to `origin/main` triggers Overleaf sync before GitHub accepts the push. Work and commit directly on `main`, the only branch in both repositories, following the [shared workflow](../Analysis/docs/project-maintenance/analysis-and-paper.md). A request to edit or build does not authorize a push. Before pushing, inspect the [hook](.githooks/pre-push), [sync script](scripts/overleaf.py), tools, exact commit, path casing and remote changes. Only active TeX inputs, bibliography, necessary dependencies and selected graphics may transfer.
 
 The mirror preserves the existing Overleaf spelling `Sections/` when present. New projects use `sections/`. Remote-only files stay untouched. For the numbered section migration, the hook checks the six former active inputs against their previous contents before adding their replacements. Stop for conflicting edits, missing managed files or unapproved removals. Compare both remote tips after a push. If only Overleaf advanced, reconcile GitHub before retrying. Never force a sync or use a hook bypass to resolve a conflict.
