@@ -8,8 +8,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
+import build
 from build import checks_dir, ROOT
+from inputs import MANIFEST, PREFIX, selection
 
 MAIN = r"""\documentclass{sample}
 \input{sections/01-summary.tex}
@@ -42,7 +45,7 @@ class Workflow(unittest.TestCase):
             self.git("config", "user.email", "checks@example.invalid", cwd=repo)
         self.git("remote", "add", "origin", self.origin.as_posix())
         for path in [".gitignore", ".gitattributes", ".githooks/pre-commit", ".githooks/pre-push",
-                     "scripts/build.py", "scripts/check.py", "scripts/overleaf.py"]:
+                     "scripts/build.py", "scripts/check.py", "scripts/inputs.py", "scripts/overleaf.py"]:
             dest = self.local / path
             dest.parent.mkdir(exist_ok=True)
             shutil.copyfile(ROOT / path, dest)
@@ -55,6 +58,7 @@ class Workflow(unittest.TestCase):
         script.write_text(text, encoding="utf-8")
         self.git("config", "core.hooksPath", ".githooks")
         self.write("main.tex", MAIN)
+        self.write("variants/delay-trace/manifest.json", '{"overleaf":"main","replace":[]}')
         self.write("main.bib", "references")
         self.write("sample.cls", r"\bibliographystyle{sample}")
         self.write("sample.bst", "style")
@@ -94,12 +98,67 @@ class Workflow(unittest.TestCase):
                  "commit", "-m", "remote work", cwd=work)
         self.git("push", "origin", "main", cwd=work)
 
+    def test_manifest(self):
+        for descriptor, reason in [
+            ('{"overleaf":"other","replace":[]}', "overleaf must be"),
+            ('{"overleaf":"main","overleaf":"delay-trace","replace":[]}', "duplicate key"),
+            ('{"overleaf":"main","replace":["main.tex"]}', "invalid replacement"),
+            ('{"overleaf":"main","replace":["../sections/01-summary.tex"]}', "invalid replacement"),
+            ('{"overleaf":"main","replace":["sections/01-summary.tex"]}', "Missing declared"),
+        ]:
+            with self.subTest(descriptor=descriptor), self.assertRaisesRegex(ValueError, reason):
+                selection({MANIFEST, "sections/01-summary.tex"}, lambda _: descriptor.encode())
+        self.write(PREFIX + "sections/02-inactive.tex", "unused")
+        self.git("add", PREFIX)
+        self.git("commit", "-m", "unlisted", fail="Undeclared variant files")
+        self.write(MANIFEST, '{"overleaf":"main","replace":["sections/02-inactive.tex"]}')
+        self.git("add", MANIFEST)
+        self.git("commit", "-m", "unused", fail="Inactive replacements")
+        self.git("restore", "--staged", "--", PREFIX)
+        self.write(MANIFEST, '{"overleaf":"main","replace":["sections/01-summary.tex"]}')
+        self.write(PREFIX + "sections/01-summary.tex", r"\input{sections/02-inactive.tex}")
+        self.git("add", MANIFEST, PREFIX + "sections/01-summary.tex")
+        self.git("commit", "-m", "one-way switch", fail="matching active paths")
+
+    def test_independent_builds(self):
+        self.commit_draft("delay-trace")
+        output = self.local / "build"
+        primary, alternative = output / "main.pdf", output / "delay-trace.pdf"
+
+        def proof(work, release):
+            self.assertFalse((work / "variants").exists())
+            self.assertFalse((work / "sections/02-inactive.tex").exists())
+            data = [(work / p).read_text() for p in
+                    ("sections/01-summary.tex", "figures/figure-01.pdf", "main.bib")]
+            pdf = work / "main.pdf"
+            pdf.write_text("|".join(data))
+            return pdf
+
+        with patch.multiple(build, ROOT=self.local, BUILD=output, compile_pdf=proof):
+            build.build("main")
+            build.build("delay-trace")
+            self.assertEqual(primary.read_text(), "Keep intersections/ unchanged.|selected|references")
+            self.assertEqual(alternative.read_text(), "Delay first|Delay panels|references")
+            self.write("main.bib", "shared")
+            self.write(PREFIX + "sections/01-summary.tex", "changed")
+            build.build("delay-trace")
+            self.assertEqual(alternative.read_text(), "changed|Delay panels|shared")
+            self.assertTrue(primary.read_text().endswith("|references"))
+            (self.local / PREFIX / "figures/figure-01.pdf").unlink()
+            with self.assertRaisesRegex(ValueError, "Missing declared"):
+                build.build("delay-trace")
+            build.build("main")
+            self.assertEqual(primary.read_text(), "Keep intersections/ unchanged.|selected|shared")
+            self.assertEqual(alternative.read_text(), "changed|Delay panels|shared")
+            self.assertEqual(list((output / "checks").iterdir()), [])
+
     def test_structure(self):
         self.write("build/checks/test.tex", "never tracked")
         self.git("check-ignore", "build/checks/test.tex")
         for path in ("docs/extra.md", "main.log", "sections/Results_new_v2.tex",
                      "sections/01-duplicate.tex", "Helpers/notes.tex", "bibliography.bib",
-                     "figures/figure-01.png", "build/checks/test.tex"):
+                     "figures/figure-01.png", "build/checks/test.tex", "variants/other/main.tex",
+                     "variants/delay-trace/main.bib", "variants/delay-trace/sections/copy.tex"):
             self.write(path, "bad")
             self.git("add", "-f", path)
             self.git("commit", "-m", "reject", fail=path)
@@ -121,6 +180,51 @@ class Workflow(unittest.TestCase):
         self.collaborator("main.bib", "remote edit")
         self.write("main.bib", "different local edit")
         self.git("commit", "-m", "edit", "--", "main.bib")
+        before = [self.git("rev-parse", "main", cwd=r) for r in (self.origin, self.mirror)]
+        self.git("push", "origin", "main", fail="Remote edit")
+        self.assertEqual(before, [self.git("rev-parse", "main", cwd=r) for r in (self.origin, self.mirror)])
+
+    def commit_draft(self, target):
+        prefix = "variants/delay-trace/"
+        self.write(prefix + "manifest.json",
+                   f'{{"overleaf": "{target}", "replace": ["sections/01-summary.tex", "figures/figure-01.pdf"]}}')
+        self.write(prefix + "sections/01-summary.tex", "Delay first")
+        self.write(prefix + "figures/figure-01.pdf", "Delay panels")
+        self.git("add", prefix, "main.bib")
+        self.git("commit", "-m", "select " + target)
+
+    def test_switch_drafts(self):
+        self.collaborator("Sections/old.tex", "preserve")
+        self.git("push", "origin", "main")
+        before = self.git("rev-parse", "main", cwd=self.mirror)
+        paths = self.git("ls-tree", "-r", "--name-only", "main", cwd=self.mirror)
+        self.commit_draft("main")
+        self.git("push", "origin", "main")
+        self.assertEqual(self.git("rev-parse", "main", cwd=self.mirror), before)
+
+        def verify(summary, figure):
+            self.assertEqual(self.git("ls-tree", "-r", "--name-only", "main", cwd=self.mirror), paths)
+            for name, value in [("Sections/01-summary.tex", summary), ("figures/figure-01.pdf", figure),
+                                ("Sections/old.tex", "preserve"), ("main.bib", "shared correction")]:
+                self.assertEqual(self.git("show", "main:" + name, cwd=self.mirror), value)
+
+        self.write("main.bib", "shared correction")
+        self.commit_draft("delay-trace")
+        # Both selector and replacements must come from the outgoing commit.
+        self.write("variants/delay-trace/manifest.json", "unfinished edit")
+        self.write("variants/delay-trace/sections/01-summary.tex", "unstaged text")
+        self.git("push", "origin", "main")
+        verify("Delay first", "Delay panels")
+
+        self.commit_draft("main")
+        self.git("push", "origin", "main")
+        verify("Keep intersections/ unchanged.", "selected")
+
+    def test_switch_conflict(self):
+        self.commit_draft("delay-trace")
+        self.git("push", "origin", "main")
+        self.collaborator("sections/01-summary.tex", "online revision")
+        self.commit_draft("main")
         before = [self.git("rev-parse", "main", cwd=r) for r in (self.origin, self.mirror)]
         self.git("push", "origin", "main", fail="Remote edit")
         self.assertEqual(before, [self.git("rev-parse", "main", cwd=r) for r in (self.origin, self.mirror)])

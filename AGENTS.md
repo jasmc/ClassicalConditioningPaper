@@ -24,7 +24,8 @@ Check Git status and existing files, including ignored outputs, before and after
 | `sections/` | New TeX sections use two digits in reading order and a descriptive name, e.g. `03-results-protocols.tex`. Check the input order in `main.tex` and links in both repositories before any approved rename. |
 | `figures/` | Track one selected export per included figure, e.g. `figure-01.pdf` or `figure-s01.png`. Use the actual format. Before replacement verify the source revision, approval status and matching legend. Keep alternatives and editable artwork in Paper Figures. |
 | `docs/` | Only the four documents below, tracked in Git. Create each only when needed. Any additional document requires author approval. |
-| `build/` | Local, untracked PDFs, auxiliary files and temporary checks. Keep trials under `build/checks/`. Keep the last successful `build/main.pdf` intact on failure and report when it is stale. |
+| `variants/delay-trace/` | One [manifest](variants/delay-trace/manifest.json) and only the numbered `sections/` and `figures/` files it replaces. Use the same relative path, spelling and extension as the original. |
+| `build/` | Local proofs `main.pdf` and `delay-trace.pdf`. Keep temporary files under `build/checks/`. Preserve each last successful proof on failure and report which one is stale. |
 
 ### Approved documents
 
@@ -35,6 +36,14 @@ Check Git status and existing files, including ignored outputs, before and after
 
 Find earlier drafts and the Git recovery instructions in [notes](docs/notes.md#earlier-material). Report misplaced files and get author approval before moving or deleting them.
 
+## Two manuscript drafts
+
+Follow the [outline](docs/outline.md) for what each narrative shares and what differs. Keep a single [main.tex](main.tex), [bibliography](main.bib) and journal layout. Treat `main` as the baseline and `delay-trace` as exploratory unless the author decides otherwise. Building or displaying a draft does not adopt its science.
+
+1. Identify the target before editing. A shared correction belongs in the common source. A primary-only edit belongs in the original file once a replacement exists. For an alternative-only edit, put the changed file under `variants/delay-trace/` and list its ordinary path, e.g. `sections/03-results-protocols.tex`, in the manifest's `replace` array. With an empty array both builds use exactly the same sources.
+2. Keep the two sets of active TeX paths identical so either version can replace the other on Overleaf without deleting files. Use the same numbered slots for differing figures, captions and supplements. When a title or caption first diverges, move the variable text into a numbered input or a macro defined in one. Keep shared layout in `main.tex`. Review the matched legend and export for each draft.
+3. Use literal braced paths relative to the project root in both versions. Never write a `variants/` path into TeX. Missing, empty, unlisted or inactive replacements block the commit. The [input resolver](scripts/inputs.py) supplies only active files to each isolated build and to Overleaf.
+
 ## Local checks and builds
 
 Run from the Manuscript root with Python 3.10+ and Git. On this PC use `..\Analysis\.venv\Scripts\python.exe` for `python` below. Use the build script for drafts, including from an editor. Plain LaTeX commands can still write loose files into the root.
@@ -42,12 +51,19 @@ Run from the Manuscript root with Python 3.10+ and Git. On this PC use `..\Analy
 | Command | Purpose |
 |---|---|
 | `python -B scripts/check.py --audit` | Check the full index. Also report untracked or ignored files outside `build/`. |
-| `python -B scripts/build.py` | Run pdfLaTeX and BibTeX on clean inputs. Open [the build script](scripts/build.py) for the exact checks. Read the resulting `build/main.pdf` only after a successful run. |
-| `python -B scripts/build.py --release` | Also fail on missing optional graphics. The author still decides release. |
-| `python -B scripts/overleaf.py --commit <full-commit-id>` | List active inputs from a Git commit without contacting Overleaf. Use literal braced TeX paths and explicit figure extensions. |
+| `python -B scripts/build.py` | Build only the primary proof with pdfLaTeX and BibTeX, regardless of the Overleaf choice. Read the output only on success. |
+| `python -B scripts/build.py --draft delay-trace` | Build only the alternative proof. |
+| `python -B scripts/build.py --draft all` | Build and check both drafts separately. Review both after shared edits. Add `--release` to any build to require all optional graphics. The author decides release. |
+| `python -B scripts/overleaf.py --commit <full-commit-id>` | Preview the committed selection and active paths offline. Add `--draft main` or `--draft delay-trace` to inspect either draft without switching. |
 | `python -B scripts/test-workflow.py` | Exercise hooks against disposable local repositories under `build/checks/`. No network access is needed. |
 
 Verify `git config --get core.hooksPath` returns `.githooks` on each checkout. Inspect the hooks before enabling them with `git config --local core.hooksPath .githooks`. Keep both executable in Git. The [commit hook](.githooks/pre-commit) runs [the staged check](scripts/check.py) and blocks violations anywhere in the index. The push hook repeats the check on the outgoing main commit.
+
+## Switching the one Overleaf project
+
+Only switch at the author's request. Build both drafts, check the intended proof and preview both input sets. Change only `overleaf` in the [manifest](variants/delay-trace/manifest.json) to `delay-trace` or back to `main`. Commit the switch on `main` and preview that exact commit again. A switch keeps branch names, local proof names and the Overleaf entry point unchanged.
+
+On the next authorized push, the hook compares the previous GitHub commit's own selection with the outgoing commit's selection. Only the selected inputs travel to Overleaf at their ordinary paths. The selector and variant directory stay in Git. Review any online edits, deletions or changes to the managed file set before proceeding. A preview flag cannot override publication.
 
 ## Review and release
 

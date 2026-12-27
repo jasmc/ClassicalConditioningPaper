@@ -12,3 +12,7 @@ figures/*.pdf binary
 figures/*.png binary
 figures/*.jpg binary
 figures/*.jpeg binary
+variants/delay-trace/figures/*.pdf binary
+variants/delay-trace/figures/*.png binary
+variants/delay-trace/figures/*.jpg binary
+variants/delay-trace/figures/*.jpeg binary

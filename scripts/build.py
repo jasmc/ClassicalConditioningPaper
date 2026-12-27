@@ -1,19 +1,19 @@
-"""Compile a clean manuscript draft. Only a checked PDF replaces build/main.pdf."""
+"""Compile each requested manuscript in isolation. Publish only successful PDFs."""
 
 import argparse
 import os
 from pathlib import Path
 import re
-import shutil
 import stat
 import subprocess
 import sys
 import tempfile
 
+from inputs import DRAFTS, PREFIX, resolve, selection
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
-PDF = BUILD / "main.pdf"
 
 
 def check_path(path):
@@ -39,24 +39,35 @@ def checks_dir(root: Path) -> Path:
     return checks
 
 
-def stage_sources(work):
-    # TeX can read stale .aux/.bbl files from the invocation directory even
-    # with -output-directory. Run from a fresh inputs-only copy instead.
-    patterns = ("main.tex", "main.bib", "*.cls", "*.bst", "*.sty",
-                "sections/*.tex", "figures/*", "sections/Figures/*/*")
-    for pattern in patterns:
-        for path in ROOT.glob(pattern):
-            relative = path.relative_to(ROOT)
-            for parent in relative.parents:
-                check_path(ROOT / parent)
-            check_path(path)
-            if not path.is_file():
-                continue
-            if len(relative.parts) > 1 and path.suffix.lower() not in {".tex", ".pdf", ".png", ".jpg", ".jpeg"}:
-                continue
-            dest = work / relative
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(path, dest)
+def stage_sources(work, draft):
+    # Enumerate actual spellings even on Windows. Do not follow directory links
+    # or consult the alternative at all when building the primary manuscript.
+    folders = ["", "sections", "figures"]
+    if draft == "delay-trace":
+        folders.extend(["variants", PREFIX.rstrip("/"), PREFIX + "sections", PREFIX + "figures"])
+    paths = set()
+    for folder in folders:
+        base = ROOT / folder
+        if folder and folder not in paths:
+            continue
+        check_path(base)
+        paths.update(p.relative_to(ROOT).as_posix() for p in base.iterdir())
+
+    def read(name):
+        path = ROOT / name
+        info = check_path(path)
+        if not info or not stat.S_ISREG(info.st_mode):
+            raise ValueError(f"{name}: expected a regular file")
+        return path.read_bytes()
+
+    replacements = {}
+    if draft == "delay-trace":
+        files = paths - set(folders)
+        _, replacements = selection(files, read)
+    for name, data in resolve(paths, read, replacements).items():
+        target = work / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
 
 
 def run(work, *command):
@@ -103,23 +114,31 @@ def compile_pdf(work, release):
     return candidate
 
 
-def build(release=False):
+def build(draft, release=False):
     checks = checks_dir(ROOT)
-    previous = check_path(PDF)
-    with tempfile.TemporaryDirectory(prefix="latex-", dir=checks) as scratch:
+    pdf = BUILD / f"{draft}.pdf"
+    previous = check_path(pdf)
+    with tempfile.TemporaryDirectory(prefix=f"latex-{draft}-", dir=checks) as scratch:
         work = Path(scratch)
-        stage_sources(work)
+        stage_sources(work, draft)
         candidate = compile_pdf(work, release)
-        if check_path(PDF) != previous:
-            raise ValueError("Published PDF changed during compilation")
-        os.replace(candidate, PDF)
-    print(f"Built {PDF}")
+        if check_path(pdf) != previous:
+            raise ValueError(f"{pdf} changed during compilation")
+        os.replace(candidate, pdf)
+    print(f"Built {pdf}", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--release", action="store_true", help="fail on missing optional graphics")
-    try:
-        build(parser.parse_args().release)
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
-        sys.exit(f"Build failed: {error}. Any previous build/main.pdf is stale.")
+    parser.add_argument("--draft", choices=(*DRAFTS, "all"), default="main")
+    args = parser.parse_args()
+    failed = False
+    for draft in DRAFTS if args.draft == "all" else (args.draft,):
+        try:
+            build(draft, args.release)
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
+            failed = True
+            print(f"{draft} build failed: {error}. Any previous build/{draft}.pdf is stale.",
+                  file=sys.stderr)
+    sys.exit(int(failed))

@@ -1,19 +1,18 @@
 """Check staged or outgoing manuscript paths. Run at the repository root."""
 
 import argparse
+from functools import cache
 import re
 import subprocess
 import sys
+
+from inputs import FIGURE, MANIFEST, NAME, PREFIX, SECTION, resolve, selection
 
 
 ROOT = {"main.tex", "main.bib", "AGENTS.md", ".gitignore", ".gitattributes",
         ".githooks/pre-commit", ".githooks/pre-push"}
 DOCS = {"docs/outline.md", "docs/notes.md", "docs/editorial-decisions.md",
         "docs/reviews/citations.md"}
-NAME = r"[a-z0-9]+(?:-[a-z0-9]+)*"
-NUMBER = r"(?!00)[0-9]{2}"
-SECTION = re.compile(rf"sections/({NUMBER})-{NAME}\.tex")
-FIGURE = re.compile(rf"figures/figure-(s?{NUMBER})\.(?:pdf|png|jpe?g)")
 OUTPUT = re.compile(r"\.(?:aux|bbl|blg|fls|log|out|pdf|suppinfo|synctex(?:\.gz)?|toc|fdb_latexmk)$", re.I)
 
 
@@ -36,7 +35,21 @@ def files(commit=None):
     return result
 
 
+def read_blob(tree, path):
+    mode, oid = tree[path]
+    if mode not in (b"100644", b"100755"):
+        raise ValueError(f"{path}: expected a regular file")
+    return git("cat-file", "blob", oid.decode())
+
+
 def violation(path):
+    if path == MANIFEST:
+        return None
+    if path.startswith(PREFIX):
+        name = path.removeprefix(PREFIX)
+        if SECTION.fullmatch(name) or FIGURE.fullmatch(name):
+            return None
+        return "only declared numbered section and figure replacements are allowed"
     if path in ROOT or path in DOCS or SECTION.fullmatch(path) or FIGURE.fullmatch(path):
         return None
     if re.fullmatch(rf"{NAME}\.(?:cls|sty|bst)|scripts/{NAME}\.(?:py|ps1|sh)", path):
@@ -72,6 +85,22 @@ def check(after):
             other = seen.setdefault(key, path)
             if other != path:
                 errors.append(f"{path!r} duplicates {other!r}: keep one file per number in {key[0]}/")
+    if not errors:
+        @cache
+        def read(path):
+            return read_blob(after, path)
+
+        try:
+            _, replacements = selection(after, read)
+            if replacements:
+                # Both directions must work without retiring remote files.
+                primary = resolve(after, read, {})
+                alternate = resolve(after, read, replacements)
+                changed = primary.keys() ^ alternate.keys()
+                if changed:
+                    errors.append(f"Drafts need matching active paths to switch on Overleaf: {sorted(changed)}")
+        except ValueError as exc:
+            errors.append(str(exc))
     return errors
 
 

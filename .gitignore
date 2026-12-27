@@ -28,6 +28,10 @@
 !/figures/*.png
 !/figures/*.jpg
 !/figures/*.jpeg
+!/variants/delay-trace/figures/*.pdf
+!/variants/delay-trace/figures/*.png
+!/variants/delay-trace/figures/*.jpg
+!/variants/delay-trace/figures/*.jpeg
 
 # Exclude the whole tree even when checks produce .tex, .md or .json.
 /build/

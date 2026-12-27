@@ -9,12 +9,12 @@ import sys
 import tempfile
 
 from build import checks_dir
-from check import files, git, FIGURE
+from check import files, git, read_blob
+from inputs import DRAFTS, resolve, selection
 
 ROOT = Path(__file__).resolve().parents[1]
 REMOTE = 'https://git@git.overleaf.com/6ab2946d7d8c506a0a1b36d9'
 ZERO = "0" * 40
-LOCAL_DEPS = {"current-biology.bst"}
 # Only the six active input renames. Never rename or delete files on the mirror.
 SECTION_RENAMES = {
     "1_Abstract.tex": "01-summary.tex",
@@ -24,77 +24,19 @@ SECTION_RENAMES = {
     "Discussion.tex": "08-discussion.tex",
     "Materialsandmethods.tex": "09-star-methods.tex",
 }
-# Only literal inputs are supported. Ignore comments and the #2 placeholder
-# in the manuscript's optional-figure macro. Never expand arbitrary TeX paths.
-COMMAND = re.compile(r"\\(input|include|includegraphics|includeoptionalfigure|bibliography|"
-                     r"bibliographystyle|documentclass|usepackage|RequirePackage)\b")
-ARGUMENT = re.compile(r"\*?\s*(?:\[[^\]]*\]\s*)?\{([^{}]*)\}")
-LEGACY_FIGURE = re.compile(r"Sections/Figures/Fig([1-4])/Fig\1_test1\.png")
 
 
-def commands(path, text):
-    text = re.sub(r"(?<!\\)%[^\n]*", "", text)
-    text = text.replace(r"\newcommand{\includeoptionalfigure}", "")
-    for token in COMMAND.finditer(text):
-        cmd = token[1]
-        arg = ARGUMENT.match(text, token.end())
-        if arg and cmd == "includeoptionalfigure":
-            arg = ARGUMENT.match(text, arg.end())
-        if not arg:
-            line = text.count("\n", 0, token.start()) + 1
-            raise ValueError(f"{path}:{line}: expected a literal braced argument for {cmd}")
-        yield cmd, arg[1].strip()
-
-
-def inputs(commit):
+def inputs(commit, draft=None, *, legacy=False):
     tree = files(commit)
-    result = {}
 
-    def add(path):
-        if path in result:
-            return
-        if path not in tree or tree[path][0] not in (b"100644", b"100755"):
-            raise ValueError(f"{path}: missing, wrong case or not a regular file in {commit}")
-        blob = result[path] = git("cat-file", "blob", tree[path][1].decode())
-        if not path.endswith((".tex", ".cls", ".sty")):
-            return
-        for cmd, arg in commands(path, blob.decode("utf-8")):
-            if cmd in ("input", "include"):
-                if path.endswith(".cls") and re.fullmatch(r"\\jobname\.[a-z]+", arg):
-                    # A historical class can read its own generated auxiliary.
-                    if r"\openoutputfile{" + arg + "}" in blob.decode("utf-8"):
-                        continue
-                name = arg if arg.endswith(".tex") else arg + ".tex"
-                if not re.fullmatch(r"sections/[\w-]+\.tex", name):
-                    raise ValueError(f"{path}: unsupported section input {arg!r}")
-                add(name)
-            elif cmd in ("includegraphics", "includeoptionalfigure"):
-                if arg == "#2" and cmd == "includegraphics" and path == "main.tex":
-                    continue
-                if cmd == "includeoptionalfigure" and arg not in tree:
-                    if any(p.casefold() == arg.casefold() for p in tree):
-                        raise ValueError(f"{path}: wrong case for {arg}")
-                    if FIGURE.fullmatch(arg) or LEGACY_FIGURE.fullmatch(arg):
-                        print(f"Optional graphic absent: {arg}", file=sys.stderr)
-                        continue
-                if not FIGURE.fullmatch(arg):
-                    raise ValueError(f"{path}: expected figures/figure-01.pdf or equivalent, got {arg!r}")
-                add(arg)
-            elif cmd == "bibliography":
-                if arg != "main":
-                    raise ValueError(f"{path}: use the active main.bib")
-                add("main.bib")
-            else:
-                ext = {"documentclass": ".cls", "bibliographystyle": ".bst"}.get(cmd, ".sty")
-                for name in arg.split(","):
-                    dep = name.strip() + ext
-                    if not re.fullmatch(r"[\w-]+\.(?:cls|bst|sty)", dep):
-                        raise ValueError(f"{path}: unsupported dependency {dep!r}")
-                    if dep in tree or dep.lower() in LOCAL_DEPS:
-                        add(dep)
+    def read(path):
+        return read_blob(tree, path)
 
-    add("main.tex")
-    return result
+    selected, replacements = selection(tree, read, legacy=legacy)
+    target = draft or selected
+    print(f"Overleaf selection at {commit}: {selected}. Resolving {target}.", flush=True)
+    return resolve(tree, read, replacements if target == "delay-trace" else {},
+                   warn=lambda message: print(message, file=sys.stderr))
 
 
 def legacy_layout(package):
@@ -214,10 +156,13 @@ def main():
     parser.add_argument("--commit", required=True, help="full source commit ID")
     parser.add_argument("--base", help="previous origin/main commit ID")
     parser.add_argument("--apply", action="store_true", help="publish during an authorized main push")
+    parser.add_argument("--draft", choices=DRAFTS, help="preview a draft without publishing")
     args = parser.parse_args()
+    if args.apply and args.draft:
+        parser.error("publishing always uses the committed Overleaf selection")
     if not re.fullmatch("[0-9a-f]{40}", args.commit) or git("rev-parse", "--show-prefix").strip():
         parser.error("run from Manuscript with a full commit ID")
-    package = inputs(args.commit)
+    package = inputs(args.commit, args.draft, legacy=not args.apply)
     print(f"Manuscript inputs at {args.commit}:", *sorted(package), sep="\n  ", flush=True)
     if not args.apply:
         return
@@ -228,7 +173,7 @@ def main():
     prior = {}
     if args.base != ZERO:
         git("merge-base", "--is-ancestor", args.base, args.commit)
-        prior = inputs(args.base)
+        prior = inputs(args.base, legacy=True)
     with tempfile.TemporaryDirectory(dir=checks_dir(ROOT), prefix="sync-") as directory:
         sync(directory, args.commit, prior, package)
 
