@@ -80,7 +80,7 @@
 \input{sections/01-summary.tex}
 \color{ink}
 \twocolumn[{\raggedright
-{\bfseries\fontsize{21.5}{24.6}\selectfont Establishing Trace Conditioning in\\Head-Fixed Larval Zebrafish Reveals\\Predictive Motor Suppression\par}
+{\bfseries\fontsize{21.5}{24.6}\selectfont Tail movement during delay and trace\\conditioning in head-fixed larval zebrafish\par}
 \vspace{11pt}
 {\bfseries\fontsize{11}{13}\selectfont Joaquim A.S.M. Contradanças\textsuperscript{1*}, Michael B. Orger\textsuperscript{1}\par}
 \vspace{3pt}
@@ -97,7 +97,25 @@
 \vspace{13pt}
 }]
 \linenumbers
-
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Vigor during early test and its change from pre-training.} Entries are group medians in natural-log units, with contributing fish in parentheses. Each change is computed within a fish before taking the group median.}
+\label{tab:blocks}
+\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Early test} & \multicolumn{3}{c}{Early test minus pre-training}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Assay & Paired & Control & \(p\) & Paired & Control & \(p\)\\
+\midrule
+Delay & \(-0.125\) (33) & \(+0.007\) (26) & \(2.21\times10^{-9}\) & \(-0.112\) (31) & \(+0.005\) (24) & \(7.87\times10^{-6}\)\\
+3~s Trace & \(-0.030\) (111) & \(+0.030\) (70) & \(5.66\times10^{-7}\) & \(-0.043\) (107) & \(-0.002\) (69) & \(0.016\)\\
+10~s Trace & \(-0.027\) (18) & \(+0.039\) (23) & \(0.027\) & \(-0.026\) (17) & \(+0.024\) (23) & \(0.105\)\\
+\bottomrule
+\end{tabular*}\endgroup
+\par\smallskip\raggedright\footnotesize
+Two-sided Brunner--Munzel tests compare the ordering of fish scores between groups. We adjusted \(p\) values across 18 tests within each assay using Holm's method. The change comparisons are additional to the brackets in the figures. None of these tests compares gap lengths directly.
+\end{table*}
 % region Introduction
 %* Introduction
 \input{sections/02-introduction.tex}
@@ -110,49 +128,49 @@
 
 \input{sections/03-results-protocols.tex}
 
-% Draft Results inputs: enable after their text and figure references are finalized.
+% Population comparisons use the provisional December roster.
 \input{sections/04-results-population.tex}
 % \input{sections/05-results-learner-classification.tex} % Unrevised notes, not manuscript prose.
 % \input{sections/06-results-response-dynamics.tex}
 % \input{sections/07-results-mechanisms-and-memory.tex}
 
-% region Figures
+% Earlier figure plans retained below. Active displays and legends follow STAR Methods.
 
 % region Figure 1
-\begin{figure*}[!t]
-    \includeoptionalfigure{0.95}{Sections/Figures/Fig1/Fig1_test1.png}
+% \begin{figure*}[!t]
+%     \includeoptionalfigure{0.95}{Sections/Figures/Fig1/Fig1_test1.png}
 
-    \caption{\textbf{Conditioning assay and individual behavioral readout (planned panels).} (A) Head-fixed preparation and stimulus sources. (B) Trial phases and Delay, 3sTrace, 10sTrace, and unpaired-control contingencies; the 3sTrace US time must be reconciled with the recorded protocol before artwork is finalized. (C) Measured tail angle. (D) Measured frame-level tail-movement vigor from the same fish and trials as C, with the selected metric identified. (E--G) Separate single-fish, trial-by-time signed log-vigor heatmaps for Delay (E), 3sTrace (F), and unpaired control (G). The current E review image also contains a control candidate for G; it is not a completed E--G composite. Example identities, metric, trial selection, and panel artwork remain under review.
-    }
-    \label{fig:fig1}
-\end{figure*}
+%     \caption{\textbf{Conditioning assay and individual behavioral readout (planned panels).} (A) Head-fixed preparation and stimulus sources. (B) Trial phases and Delay, 3sTrace, 10sTrace, and unpaired-control contingencies; the 3sTrace US time must be reconciled with the recorded protocol before artwork is finalized. (C) Measured tail angle. (D) Measured frame-level tail-movement vigor from the same fish and trials as C, with the selected metric identified. (E--G) Separate single-fish, trial-by-time signed log-vigor heatmaps for Delay (E), 3sTrace (F), and unpaired control (G). The current E review image also contains a control candidate for G; it is not a completed E--G composite. Example identities, metric, trial selection, and panel artwork remain under review.
+%     }
+%     \label{fig:fig1}
+% \end{figure*}
 % endregion Figure 1
 
 % region Figure 2
-\begin{figure*}[!t]
-    \includeoptionalfigure{0.85}{Sections/Figures/Fig2/Fig2_test1.png}
-    \caption{\textbf{Population response across conditioning contingencies (planned panels).} Columns compare each paired group with its matched unpaired control: Delay (A,D,G), 3sTrace (B,E,H), and 10sTrace (C,F,I). (A--C) CS-aligned, movement-conditional scaled-vigor heatmaps, with contributing-fish coverage reported separately in Supplementary Figure 5. (D--F) Fish-level response-to-pre-CS-baseline vigor ratios for Late Pre-Train (global CS trials 10--14), Early Test (65--69), and Late Test (90--94). (G--I) Trial-resolved ratios across global CS trials 5--94. Heatmap colors and response ratios are different measures. Only the Delay column has current review renderings; cohort, metric, response window, and inferential annotations require approval before population claims are finalized. The 10sTrace comparison remains inconclusive.
-    }
-    \label{fig:fig2}
-\end{figure*}
+% \begin{figure*}[!t]
+%     \includeoptionalfigure{0.85}{Sections/Figures/Fig2/Fig2_test1.png}
+%     \caption{\textbf{Population response across conditioning contingencies (planned panels).} Columns compare each paired group with its matched unpaired control: Delay (A,D,G), 3sTrace (B,E,H), and 10sTrace (C,F,I). (A--C) CS-aligned, movement-conditional scaled-vigor heatmaps, with contributing-fish coverage reported separately in Supplementary Figure 5. (D--F) Fish-level response-to-pre-CS-baseline vigor ratios for Late Pre-Train (global CS trials 10--14), Early Test (65--69), and Late Test (90--94). (G--I) Trial-resolved ratios across global CS trials 5--94. Heatmap colors and response ratios are different measures. Only the Delay column has current review renderings; cohort, metric, response window, and inferential annotations require approval before population claims are finalized. The 10sTrace comparison remains inconclusive.
+%     }
+%     \label{fig:fig2}
+% \end{figure*}
 % endregion Figure 2
 
 % region Figure 3
-\begin{figure*}[!t]
-    \includeoptionalfigure{0.75}{Sections/Figures/Fig3/Fig3_test1.png}
-    \caption{\textbf{Individual response heterogeneity (planned panels; analysis pending).} (A) Eligibility and classification workflow. (B) Continuous score distributions. (C) Threshold, control false positives, uncertainty, and stability. (D) Classifier-positive fractions. (E) Paired Pre-Train-to-Early-Test changes in all eligible fish. (F) Prespecified representative trajectories. (G) All-fish validation. No learner classification or Figure 3 panel has been approved for manuscript interpretation.
-    }
-    \label{fig:fig3}
-\end{figure*}
+% \begin{figure*}[!t]
+%     \includeoptionalfigure{0.75}{Sections/Figures/Fig3/Fig3_test1.png}
+%     \caption{\textbf{Individual response heterogeneity (planned panels; analysis pending).} (A) Eligibility and classification workflow. (B) Continuous score distributions. (C) Threshold, control false positives, uncertainty, and stability. (D) Classifier-positive fractions. (E) Paired Pre-Train-to-Early-Test changes in all eligible fish. (F) Prespecified representative trajectories. (G) All-fish validation. No learner classification or Figure 3 panel has been approved for manuscript interpretation.
+%     }
+%     \label{fig:fig3}
+% \end{figure*}
 % endregion Figure 3
 
 % region Figure 4
-\begin{figure*}[!t]
-    \includeoptionalfigure{0.65}{Sections/Figures/Fig4/Fig4_test1.png}
-    \caption{\textbf{Conditioned-response dynamics (planned panels; analysis pending).} (A,B) Signed learner-pooled Delay and 3sTrace CS-aligned dynamics. (C) Independent expected-US-aligned comparison after protocol timing is authenticated. (D) Prespecified timing estimates with uncertainty. (E) Direct Delay--3sTrace timing and trace-interval comparison. (F) All-eligible-fish validation. (G) Control, metric, and held-out-trial robustness. The available ten-row condition-wide catch/block draft is a supplementary candidate, not evidence for these learner-pooled panels. Predictive timing requires an independent formal timing result.
-    }
-    \label{fig:fig4}
-\end{figure*}
+% \begin{figure*}[!t]
+%     \includeoptionalfigure{0.65}{Sections/Figures/Fig4/Fig4_test1.png}
+%     \caption{\textbf{Conditioned-response dynamics (planned panels; analysis pending).} (A,B) Signed learner-pooled Delay and 3sTrace CS-aligned dynamics. (C) Independent expected-US-aligned comparison after protocol timing is authenticated. (D) Prespecified timing estimates with uncertainty. (E) Direct Delay--3sTrace timing and trace-interval comparison. (F) All-eligible-fish validation. (G) Control, metric, and held-out-trial robustness. The available ten-row condition-wide catch/block draft is a supplementary candidate, not evidence for these learner-pooled panels. Predictive timing requires an independent formal timing result.
+%     }
+%     \label{fig:fig4}
+% \end{figure*}
 % endregion Figure 4
 
 % % region Figure 5
@@ -248,10 +266,11 @@
 % STAR Methods follow the references.
 
 \section*{Resource availability}
-\proofnote{Draft check. Lead contact, materials availability, and data and code availability statements have not been supplied.}
+\proofnote{Author review pending. Confirm the lead contact, materials availability, and access arrangements for recordings, processed data and code.}
 
 \bibliography{main}
 
 % STAR Methods
 \input{sections/09-star-methods.tex}
+\input{sections/10-figure-legends.tex}
 \end{document}

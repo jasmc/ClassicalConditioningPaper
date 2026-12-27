@@ -2,13 +2,15 @@
 
 Use the [outline](outline.md) for reading order and [one record per subject](../../Analysis/docs/project-maintenance/analysis-and-paper.md#one-record-per-subject) for new material. These questions remain open. No proposal here authorizes changing a measure, cohort, figure or conclusion.
 
-## Questions for the next revision
+## Drafting pause
 
-- **Introduction and protocols.** Check the primary sources for Delay conditioning and optovin against the [citation review](reviews/citations.md). Verify the timing of short pulses relative to the nearest conditioned stimulus. What evidence supports a statement about maintenance of baseline movement? Distinguish ongoing activity from a claim of stability or necessity.
-- **Population Results.** Check the individual example, coverage, stimulus-aligned responses, post-stimulus immobility and reinforcement controls against the selected panels. For the [Figure 2 follow-up](../../Analysis/records/scientific-evidence/audits/2026-12-13-workflow.md#unscored-follow-up-for-r06), revisit the log difference versus ratio, aggregation order, extinction language and the exact contrast for 10 s Trace. Keep the 3 s supplement question open until the underlying evidence is selected.
-- **Individual variation and timing.** Decide whether these questions belong in the main narrative. Check the classification criteria, validation, uncertainty, trial selection and availability of catch trials. Avoid using illustrative fish to establish a population effect.
-- **Discussion and extensions.** Separate behavioral findings from proposed mechanisms. The older roadmap asks about MK-801, ca8/Purkinje-cell ablation, three-hour retention, puromycin, reacquisition and imaging. Establish the control comparisons and limits for each before expanding scope. Distinguish imaging compatibility from an imaging result.
-- **Methods and terminology.** Check animals and husbandry, head fixation, stimuli, acquisition, exclusions, behavioral analysis, statistics and resource identifiers against [Methods](../../Analysis/docs/paper/methods/README.md). Reconcile names for phases, short and long stimuli, Delay and both Trace intervals across the draft and legends.
+The author deferred the two full narratives until the figures are finished. Review the [primary figure pages](../sections/10-figure-legends.tex) and [exploratory v09 pages](../variants/delay-trace/sections/10-figure-legends.tex) with the same provisional prose. See the [evidence map](outline.md#figure-questions). The pre-draft text, manual notes and older methods remain available at Manuscript `c744621`.
+
+- **Figures 1 and 2.** Confirm the final figures, panel order, clipping in the examples and placement of the 3 s supplement. The v09 study has blocks in G and profiles in H. [Exploratory v10](<../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/delay-trace-20261227-v10/legend.md>) reverses these and adds a drug panel. No change of selection was made.
+- **Figures 3 and 4.** Individual classification, timing and catch analyses remain open. No active figure or conclusion for either. Decide whether the Delay profile already covers part of the timing question.
+- **Cohort and coverage.** Final whole-fish exclusions and reporting of swimming time, quiet windows, incidental pulses and contributors are pending. The 10 s early-test difference alone cannot establish learning or a limit on the gap. A direct gap comparison would need to address shared controls, partial reinforcement and unequal windows.
+- **Supporting evidence.** Baseline stability, the need for priming, the unconditioned response and violet-only specificity still need matched evidence. Leave mechanism, retention, reacquisition and imaging results out while their scope is unresolved. Retain the [earlier citation review](reviews/citations.md) for source limits.
+- **Methods and declarations.** Confirm ages and genotypes by cohort, active versus wired LEDs, resource identifiers, lead contact, materials, data and code availability. Update captions, references, sample sizes and Table 1 together once the figures and cohort are settled.
 
 ## Earlier material
 
