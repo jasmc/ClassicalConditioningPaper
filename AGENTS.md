@@ -28,12 +28,12 @@ Check Git status and existing files, including ignored outputs, before and after
 
 ### Approved documents
 
-- `docs/outline.md` holds the section plan and narrative. Link to the relevant Analysis figure records.
-- `docs/notes.md` holds open writing ideas by section. Keep routine comments in chat.
-- `docs/editorial-decisions.md` records author-approved wording, terminology and rationale. Reference the scientific source where needed.
-- `docs/reviews/citations.md` holds lasting citation findings and unresolved reference issues.
+- [docs/outline.md](docs/outline.md) holds the section plan and narrative. Link to the relevant Analysis figure records.
+- [docs/notes.md](docs/notes.md) holds open writing ideas by section. Keep routine comments in chat.
+- [docs/editorial-decisions.md](docs/editorial-decisions.md) records author-approved wording, terminology and rationale. Reference the scientific source where needed.
+- [docs/reviews/citations.md](docs/reviews/citations.md) holds lasting citation findings and unresolved reference issues.
 
-Existing exceptions remain in place. Consult `Helpers/` for earlier notes, outlines and [citation findings](Helpers/Citation-review.md) before starting a new record. Avoid parallel copies. Report misplaced files without relocating, untracking or deleting them.
+Find earlier drafts and the Git recovery instructions in [notes](docs/notes.md#earlier-material). Report misplaced files and get author approval before moving or deleting them.
 
 ## Local checks and builds
 
@@ -41,24 +41,24 @@ Run from the Manuscript root with Python 3.10+ and Git. On this PC use `..\Analy
 
 | Command | Purpose |
 |---|---|
-| `python -B scripts/check.py --audit` | Check staged paths. Also report existing exceptions and untracked or ignored files outside `build/`. |
+| `python -B scripts/check.py --audit` | Check the full index. Also report untracked or ignored files outside `build/`. |
 | `python -B scripts/build.py` | Run pdfLaTeX and BibTeX on clean inputs. Open [the build script](scripts/build.py) for the exact checks. Read the resulting `build/main.pdf` only after a successful run. |
 | `python -B scripts/build.py --release` | Also fail on missing optional graphics. The author still decides release. |
 | `python -B scripts/overleaf.py --commit <full-commit-id>` | List active inputs from a Git commit without contacting Overleaf. Use literal braced TeX paths and explicit figure extensions. |
 | `python -B scripts/test-workflow.py` | Exercise hooks against disposable local repositories under `build/checks/`. No network access is needed. |
 
-Verify `git config --get core.hooksPath` returns `.githooks` on each checkout. Inspect the hooks before enabling them with `git config --local core.hooksPath .githooks`. Keep both executable in Git. The [commit hook](.githooks/pre-commit) runs [the staged check](scripts/check.py) and blocks new violations. Review existing exceptions separately. The push hook repeats the check on the outgoing main commit. A checkout of an older branch uses its older hooks.
+Verify `git config --get core.hooksPath` returns `.githooks` on each checkout. Inspect the hooks before enabling them with `git config --local core.hooksPath .githooks`. Keep both executable in Git. The [commit hook](.githooks/pre-commit) runs [the staged check](scripts/check.py) and blocks violations anywhere in the index. The push hook repeats the check on the outgoing main commit. A checkout of an older branch uses its older hooks.
 
 ## Review and release
 
-For requested citation checks, use [literature review](../Analysis/docs/running-analysis/candidates/literature-review/SKILL.md) and resolve questionable bibliography entries by title and identifier. For disputed claims, use [scientific review](../Analysis/docs/running-analysis/candidates/scientific-review/SKILL.md). When a measure is disputed, spell out each transformation and aggregation in order, naming the unit at each step. Distinguish any similarly named stored alternative and the model from what the panel displays. Keep the [workflow test cases](Helpers/AI-workflow-review.md) separate from the evidence for a new claim.
+For requested citation checks, use [literature review](../Analysis/docs/running-analysis/candidates/literature-review/SKILL.md) and resolve questionable bibliography entries by title and identifier. For disputed claims, use [scientific review](../Analysis/docs/running-analysis/candidates/scientific-review/SKILL.md). When a measure is disputed, spell out each transformation and aggregation in order, naming the unit at each step. Distinguish any similarly named stored alternative and the model from what the panel displays. Keep the [workflow test cases](../Analysis/records/scientific-evidence/audits/2026-12-13-workflow.md#manuscript-ai-review-checks) separate from the evidence for a new claim.
 
-The [Figure 2 Results pilot](Helpers/AI-workflow-review.md#figure-2-results-pilot-27-december-2026) found no scoring advantage for an extra checklist. Use the existing shared review procedure. Keep the four drafts in `Helpers/Agent_Prompts/` dormant and automatic drafting disabled. Check current scoped evidence for each review. Language edits are a separate request.
+The [Figure 2 Results pilot](../Analysis/records/scientific-evidence/audits/2026-12-13-workflow.md#figure-2-results-pilot-27-december-2026) found no scoring advantage for an extra checklist. Use the existing shared review procedure. Keep automatic drafting disabled. The original reviewer prompts are historical material only. Check current scoped evidence for each review. Language edits are a separate request.
 
-The author adopted the Current Biology working layout on 27 December 2026. It uses the standard LaTeX article class and [local bibliography style](current-biology.bst) with numbered citations in first-use order. This is a custom draft layout. Keep the Summary and keywords in [the opening section](sections/1_Abstract.tex), the resource availability statements before references and the key resources table with [STAR Methods](sections/Materialsandmethods.tex) after references. Report missing details and leave unconfirmed identifiers and statements open. Obtain author review before changing templates.
+The author adopted the Current Biology working layout on 27 December 2026. It uses the standard LaTeX article class and [local bibliography style](current-biology.bst) with numbered citations in first-use order. This is a custom draft layout. Keep the Summary and keywords in [the opening section](sections/01-summary.tex), the resource availability statements before references and the key resources table with [STAR Methods](sections/09-star-methods.tex) after references. Report missing details and leave unconfirmed identifiers and statements open. Obtain author review before changing templates.
 
 Direct all builds under `build/` and check for stray files. Report missing optional draft figures. At release, verify all required graphics, references, citations, export provenance and the rendered PDF. The local formatter supports articles and books. Check other entry types before adding them to the bibliography.
 
 An authorized local `main` push to `origin/main` triggers Overleaf sync before GitHub accepts the push. Use `develop` for ongoing work. A request to edit or build does not authorize a push. Before pushing, inspect the [hook](.githooks/pre-push), [sync script](scripts/overleaf.py), tools, exact commit, path casing and remote changes. Only active TeX inputs, bibliography, necessary dependencies and selected graphics may transfer.
 
-The mirror preserves the existing Overleaf spelling `Sections/` when present. New projects use `sections/`. Remote-only files stay untouched. Stop for conflicting edits, missing managed files or removal decisions. Compare both remote tips after a push. If only Overleaf advanced, reconcile GitHub before retrying. Never force a sync or use a hook bypass to resolve a conflict.
+The mirror preserves the existing Overleaf spelling `Sections/` when present. New projects use `sections/`. Remote-only files stay untouched. For the numbered section migration, the hook checks the six former active inputs against their previous contents before adding their replacements. Stop for conflicting edits, missing managed files or unapproved removals. Compare both remote tips after a push. If only Overleaf advanced, reconcile GitHub before retrying. Never force a sync or use a hook bypass to resolve a conflict.

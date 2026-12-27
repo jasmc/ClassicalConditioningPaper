@@ -15,6 +15,15 @@ ROOT = Path(__file__).resolve().parents[1]
 REMOTE = 'https://git@git.overleaf.com/6ab2946d7d8c506a0a1b36d9'
 ZERO = "0" * 40
 LOCAL_DEPS = {"current-biology.bst"}
+# Only the six active input renames. Never rename or delete files on the mirror.
+SECTION_RENAMES = {
+    "1_Abstract.tex": "01-summary.tex",
+    "2_Introduction.tex": "02-introduction.tex",
+    "3_Results_1.tex": "03-results-protocols.tex",
+    "4_Results_2.tex": "04-results-population.tex",
+    "Discussion.tex": "08-discussion.tex",
+    "Materialsandmethods.tex": "09-star-methods.tex",
+}
 # Only literal inputs are supported. Ignore comments and the #2 placeholder
 # in the manuscript's optional-figure macro. Never expand arbitrary TeX paths.
 COMMAND = re.compile(r"\\(input|include|includegraphics|includeoptionalfigure|bibliography|"
@@ -137,8 +146,24 @@ def sync(directory, commit, prior, package):
     # Compare against what the last GitHub main would have supplied. Never
     # infer permission to delete or overwrite a collaborator's work.
     removed = (prior.keys() - package.keys()) & current.keys()
-    # A switch to the current layout can leave former class/style files outside
-    # the active manifest. Only the previous, unedited blobs are safe to ignore.
+    # Keep inactive files outside the update. A missing or edited former
+    # section is a conflict, even if its new name would not collide.
+    for path in prior.keys() - package.keys():
+        folder, _, name = path.partition("/")
+        if folder not in {"sections", "Sections"} or name not in SECTION_RENAMES:
+            continue
+        replacement = folder + "/" + SECTION_RENAMES[name]
+        if replacement not in package or replacement in prior:
+            continue
+        if path not in current:
+            raise ValueError(f"Remote deletion: {path}")
+        mode, kind, oid = current[path]
+        if (mode != b"100644" or kind != b"blob"
+                or remote("cat-file", "blob", oid.decode()) != prior[path]):
+            raise ValueError(f"Remote edit to former section: {path}")
+        removed.remove(path)
+        print(f"Using {replacement} instead of {path}. Former remote file unchanged.")
+
     if "current-biology.bst" in package and "current-biology.bst" not in prior:
         for path in sorted(removed):
             if not re.fullmatch(r"[\w-]+\.(?:cls|bst)", path):

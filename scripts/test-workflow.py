@@ -98,6 +98,7 @@ class Workflow(unittest.TestCase):
         self.write("build/checks/test.tex", "never tracked")
         self.git("check-ignore", "build/checks/test.tex")
         for path in ("docs/extra.md", "main.log", "sections/Results_new_v2.tex",
+                     "sections/01-duplicate.tex", "Helpers/notes.tex", "bibliography.bib",
                      "figures/figure-01.png", "build/checks/test.tex"):
             self.write(path, "bad")
             self.git("add", "-f", path)
@@ -161,6 +162,32 @@ class Workflow(unittest.TestCase):
         paths = self.git("ls-tree", "-r", "--name-only", "main", cwd=self.mirror)
         self.assertEqual(set(paths.splitlines()), {"main.tex", "main.bib", "current-biology.bst",
                                                    "sections/01-summary.tex", "figures/figure-01.pdf"})
+
+    def test_section_migration(self):
+        # A local fixture for the approved move. Seed the prior input as
+        # remote content, so obsolete section names never enter a new commit.
+        self.collaborator("Sections/1_Abstract.tex", "old summary")
+        for name, content, expected in [("Discussion.tex", "missing", "Remote deletion"),
+                                        ("1_Abstract.tex", "changed summary", "Remote edit to former section"),
+                                        ("1_Abstract.tex", "old summary", None)]:
+            check = (
+                "import overleaf, tempfile\n"
+                "from build import checks_dir, ROOT\n"
+                f"assert overleaf.REMOTE == {self.mirror.as_posix()!r}\n"
+                "with tempfile.TemporaryDirectory(dir=checks_dir(ROOT)) as dest:\n"
+                f"    overleaf.sync(dest, 'local', {{'sections/{name}': {content.encode()!r}}}, "
+                f"{{'sections/' + overleaf.SECTION_RENAMES[{name!r}]: b'new summary'}})\n"
+            )
+            result = subprocess.run([sys.executable, "-B", "-c", check], cwd=self.local,
+                                    env=dict(self.env, PYTHONPATH=str(self.local / "scripts")),
+                                    capture_output=True, text=True, timeout=120)
+            if expected:
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stderr)
+            else:
+                self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.git("show", "main:Sections/1_Abstract.tex", cwd=self.mirror), "old summary")
+        self.assertEqual(self.git("show", "main:Sections/01-summary.tex", cwd=self.mirror), "new summary")
 
     def test_bad_dependencies(self):
         for line, reason in [
