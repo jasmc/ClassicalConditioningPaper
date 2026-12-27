@@ -1,6 +1,37 @@
 % ** Materials & Methods
 
-\section{Materials and methods}
+
+\clearpage\onecolumn
+\renewcommand{\runningtopic}{\starheading}
+\section*{\texorpdfstring{STAR\(\bigstar\)Methods}{STAR Methods}}
+\subsection*{Key resources table}
+\proofnote{Selected entries from the manuscript draft. A dash indicates a missing identifier or version.}
+\vspace{6pt}
+\begingroup\small\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{6pt}
+\arrayrulecolor{rulegray}
+\noindent\begin{tabularx}{\linewidth}{X p{48mm}p{43mm}}
+\rowcolor{green}\color{white}\bfseries Reagent or resource & \color{white}\bfseries Source & \color{white}\bfseries Identifier\\
+\rowcolor{wash}\multicolumn{3}{l}{\textbf{Chemicals and reagents}}\\
+Low-melting-point agarose & Fisher Bioreagents & ---\\
+Optovin & Alomone Labs & ---\\
+Dimethyl sulfoxide & Sigma-Aldrich & ---\\
+\rowcolor{wash}\multicolumn{3}{l}{\textbf{Equipment}}\\
+White LED & Multicomp Pro & MP000435\\
+Red LED & Kingbright & L-1334SRT\\
+Violet LED & LED Engin & LZ1-10UB00-01U8\\
+LED driver & LEDdynamics & 3023-D-E-1000\\
+Camera & Allied Vision & Mako U-029B\\
+Lens & Edmund Optics & 59-870\\
+Long-pass filter & Thorlabs & FGL830\\
+\rowcolor{wash}\multicolumn{3}{l}{\textbf{Software and algorithms}}\\
+Sardine & Orger lab & ---\\
+OpenCV & --- & ---\\
+Python scripts & This study & Python 3.13\\
+\bottomrule
+\end{tabularx}
+\endgroup\par
+\subsection*{Study design and sample sizes}
+
 
 Because vigor is undefined in the absence of movement (Materials and Methods), the heatmaps display the average scaled vigor across fish that exhibited tail movements within each time bin. Consequently, bins in which only a small subset of fish moved represent the average scaled vigor of that active subset, rather than population-wide immobility. Periods when most animals were immobile---such as the post-US immobility phase of the UR following the initial optovin-evoked burst---therefore do not appear uniformly dark, but instead reflect the residual activity of the few individuals that remained moving.
 % ! in the heatmaps, x values indicate the value of the right side of the bin
@@ -35,6 +66,7 @@ For reference, the main experimental groups and sample sizes are summarized in T
 
 
 
+\methodhead{Experimental model and subject details}
 \subsection{Animals and husbandry}
 
 All experiments were performed on larval zebrafish (\textit{Danio rerio}) maintained under standard laboratory conditions. For behavioral conditioning assays without concurrent brain imaging, we used nacre (mitfa\textsuperscript{\(-/-\)}) larvae and, in some experiments, nacre larvae expressing pan-neuronal GCaMP (Tg(elavl3:GFF); Tg(10xUAS:GCaMP6fEF05)). For experiments involving chemogenetic ablation of Purkinje cells, nacre larvae carrying Tg(ca8:epNtr-tagRFP) were used, with Ntr\textsuperscript{\(+\)} and Ntr\textsuperscript{\(-\)} siblings tested in parallel.
@@ -46,7 +78,7 @@ All experiments were performed on larval zebrafish (\textit{Danio rerio}) mainta
 Unless otherwise indicated, larvae were obtained from natural pairwise or group matings of adult breeders. For general zebrafish husbandry, see \citet{Westerfield2007}. Embryos were collected in the morning and kept in groups of 80--100 per 150~mm Petri dish containing E3 embryo medium (\SI{5}{\milli\Molar} NaCl, \SI{0.17}{\milli\Molar} KCl, \SI{0.33}{\milli\Molar} CaCl\textsubscript{2}, \SI{0.33}{\milli\Molar} MgSO\textsubscript{4}; pH adjusted to 7.2 with HCl) at \SI{28}{\degreeCelsius} under a 14/10~h light--dark cycle starting at 08:00. The sex of larvae is not morphologically distinguishable at the ages used (\SIrange{6}{9}{\dpf}). % chktex 8
 % TODO In some experiments (those requiring screening for fluorescence-positive larvae), the density was not controlled.
 
-From \SI{0}{\dpf} to \SI{3}{\dpf}, larvae were maintained in standard E3 medium. From \SI{3}{\dpf} onward, larvae were reared in ``green water''. Green water was prepared by diluting one volume of a stock co-culture of rotifers (\textit{Brachionus plicatilis}, see \citealp{Martins2016} for rotifer culture, \textasciitilde900~rotifers/mL) and microalgae (e.g. \textit{Chlorella} sp.) in four volumes of fresh E3. This medium was replaced daily, and the stock was stored for up to four days in an open container at room temperature to ensure adequate oxygenation.
+From \SI{0}{\dpf} to \SI{3}{\dpf}, larvae were maintained in standard E3 medium. From \SI{3}{\dpf} onward, larvae were reared in ``green water''. Green water was prepared by diluting one volume of a stock co-culture of rotifers (\textit{Brachionus plicatilis}, see \citet{Martins2016} for rotifer culture, \textasciitilde900~rotifers/mL) and microalgae (e.g. \textit{Chlorella} sp.) in four volumes of fresh E3. This medium was replaced daily, and the stock was stored for up to four days in an open container at room temperature to ensure adequate oxygenation.
 
 % TODO Add this information for the delay and trace experiments done in the initial experiments.
 
@@ -55,13 +87,14 @@ For pharmacological experiments with the NMDA receptor antagonist MK-801, larvae
 % TODO Add this information for the ca8 ablation experiment.
 % TODO ca8 fish were incubated at 4~\dpf overnight in small Petri dishes, without controlling larval density.
 
-For long-term memory experiments with the protein synthesis inhibitor puromycin, subjects were \SIrange{5}{7}{\dpf} larvae. Their genetic background was mitfa\textsuperscript{\(-/-\)}; Tg(elavl3:GFF); and Tg(10xUAS:GCaMP6fEF05). Fish were tested either in control conditions or in the presence of \SI{5}{\milli\gram\per\liter} puromycin. This concentration was previously used during training in a social preference task~\citep{hinzProteinSynthesisDependentAssociative2013}. Here, puromycin was added at the start of the experiment without pre-incubation and maintained until the end of the retention interval.
+For long-term memory experiments with the protein synthesis inhibitor puromycin, subjects were \SIrange{5}{7}{\dpf} larvae. Their genetic background was mitfa\textsuperscript{\(-/-\)}; Tg(elavl3:GFF); and Tg(10xUAS:GCaMP6fEF05). Fish were tested either in control conditions or in the presence of \SI{5}{\milli\gram\per\liter} puromycin. This concentration was previously used during training in a social preference task.\citep{hinzProteinSynthesisDependentAssociative2013} Here, puromycin was added at the start of the experiment without pre-incubation and maintained until the end of the retention interval.
 
 % TODO Add this information for the imaging experiments.
 
 All animal husbandry and experimental procedures conformed to the European Union Directive 2010/63/EU on the protection of animals used for scientific purposes. Protocols were reviewed and approved by the Champalimaud Foundation Ethics Committee and the Portuguese national authority for animal welfare, Direção-Geral de Alimentação e Veterinária (DGAV; permit no.~019774, in accordance with former Directive 86/609/EEC).
 
 
+\methodhead{Method details}
 \subsection{Animal preparation}
 
 For experiments, larvae were either head restrained on the day of testing or embedded the day before and maintained overnight. Larvae were immobilized in \SIrange{1.5}{2}{\percent} (w/v) low-melting-point agarose (Fisher Bioreagents) dissolved in E3 medium
@@ -101,9 +134,9 @@ All four setups were controlled from a single host computer via dedicated extern
 
 In all experiments, the conditioned stimulus (CS) was delivered using three pairs of LEDs: one pair in front of the larva and one pair on each side. The CS consisted of a \SI{10}{\second} illumination of the right-side LED pair. During the habituation phase, two CS presentations were instead delivered from the left side to habituate larvae to CS-like stimuli.
 
-Outside CS periods, the front pair provided constant basal illumination. During a CS, only a single lateral pair was active at any given time and the front pair was switched off, minimizing abrupt changes in luminance at CS onset and offset. Exactly two LEDs were illuminated at a time, ensuring that the fish were never in complete darkness. This arrangement avoided a transition to complete darkness at CS onset. Sudden darkness can increase larval activity~\citep{Prober2006}, and dimming can evoke large-angle turns~\citep{Burgess2007}.
+Outside CS periods, the front pair provided constant basal illumination. During a CS, only a single lateral pair was active at any given time and the front pair was switched off, minimizing abrupt changes in luminance at CS onset and offset. Exactly two LEDs were illuminated at a time, ensuring that the fish were never in complete darkness. This arrangement avoided a transition to complete darkness at CS onset. Sudden darkness can increase larval activity,\citep{Prober2006} and dimming can evoke large-angle turns.\citep{Burgess2007}
 
-Two LED colors were used across experiments. In two setups, the CS was generated with white LEDs (400--800~nm). In the remaining setups, red LEDs emitting at \SI{660}{\nano\meter} were used. Zebrafish retinal sensitivity varies with wavelength~\citep{Hughes1998}. The red LED wavelength exceeds the fitted peak wavelengths of larval red cones~\citep{Nelson2019}. These retinal measurements alone cannot establish the relative behavioral salience of the two stimuli. We tested the white CS in non-imaging experiments and the red CS to evaluate a cue spectrally separated from green GCaMP fluorescence (\textasciitilde\SI{510}{\nano\meter}) for future imaging.
+Two LED colors were used across experiments. In two setups, the CS was generated with white LEDs (400--800~nm). In the remaining setups, red LEDs emitting at \SI{660}{\nano\meter} were used. Zebrafish retinal sensitivity varies with wavelength.\citep{Hughes1998} The red LED wavelength exceeds the fitted peak wavelengths of larval red cones.\citep{Nelson2019} These retinal measurements alone cannot establish the relative behavioral salience of the two stimuli. We tested the white CS in non-imaging experiments and the red CS to evaluate a cue spectrally separated from green GCaMP fluorescence (\textasciitilde\SI{510}{\nano\meter}) for future imaging.
 
 
 
@@ -168,7 +201,7 @@ In the delay-conditioning paradigm, the US onset occurred \SI{9}{\second} after 
 
 Three trace protocols were tested: (i) an incremental-trace protocol () in which the trace interval was \SI{0.5}{\second} for the first 10 paired training trials, \SI{3}{\second} for the last 10 paired trials, and increased linearly from \SI{0.5}{\second} to \SI{3}{\second} across the intermediate trials; (ii) a constant-\SI{3}{\second} trace protocol (3sTrace), in which the interval between CS offset and US onset was fixed at \SI{3}{\second} for all paired trials; and (iii) a constant-\SI{10}{\second} trace protocol (10sTrace), in which the US occurred \SI{10}{\second} after CS offset.
 
-Delay conditioning was performed in \SIrange{6}{9}{\dpf} larvae, incremental-trace conditioning in \SIrange{6}{8}{\dpf} larvae, and constant-\SI{3}{\second} and constant-\SI{10}{\second} trace conditioning in \SI{6}{\dpf} and \SI{7}{\dpf} larvae. These ages overlap those used for light--touch conditioning in \SIrange{6}{8}{\dpf} larvae~\citep{aizenbergCerebellarDependentLearningLarval2011}. Conditioned bradycardia was studied in older larvae~\citep{matsudaGranuleCellsControl2017}.
+Delay conditioning was performed in \SIrange{6}{9}{\dpf} larvae, incremental-trace conditioning in \SIrange{6}{8}{\dpf} larvae, and constant-\SI{3}{\second} and constant-\SI{10}{\second} trace conditioning in \SI{6}{\dpf} and \SI{7}{\dpf} larvae. These ages overlap those used for light--touch conditioning in \SIrange{6}{8}{\dpf} larvae.\citep{aizenbergCerebellarDependentLearningLarval2011} Conditioned bradycardia was studied in older larvae.\citep{matsudaGranuleCellsControl2017}
 
 \subsubsection{Control protocols}
 
@@ -201,7 +234,7 @@ To validate the effectiveness of the priming/habituation phase in establishing a
 
 To assess the contribution of Purkinje cells (PCs) to associative learning, we performed targeted ablation of cerebellar PCs using the nitroreductase (Ntr)--Nifurpirinol (NfP) chemogenetic approach. Ntr catalyzes the reduction of the prodrug NfP into a cytotoxic compound, resulting in selective cell death in Ntr-expressing populations. We used the Tg(ca8:epNtr-tagRFP) line, in which enhanced Ntr (epNtr) fused to tagRFP is expressed under the PC-specific ca8 enhancer, enabling selective ablation of PCs following NfP treatment. The transgenic construct was generated by injecting the ca8:epNtr-tagRFP plasmid together with tol2 mRNA into one-cell-stage TL embryos. Founders showing RFP expression restricted to the cerebellar Purkinje cell layer were outcrossed to TL fish to establish a stable line.
 
-For ablation experiments, progeny from Tg(ca8:epNtr-tagRFP)\textsuperscript{+/-} outcrosses were screened for RFP expression in the cerebellum at \SI{5}{\dpf}. Ten RFP-positive (Ntr\textsuperscript{+}) and ten RFP-negative (Ntr\textsuperscript{-}) larvae were kept together in the same Petri dish to ensure identical handling. At \SI{6}{\dpf}, most of the water was replaced with \SI{30}{\milli\liter} of \SI{5}{\micro\Molar} NfP solution in fish water containing \SI{0.2}{\percent} DMSO (diluted 1:500 from a \SI{2.5}{\milli\Molar} stock solution). Petri dishes were incubated overnight (\SI{16}{\hour}) at \SI{28}{\degreeCelsius} in complete darkness to prevent NfP photodegradation. All handling steps, including NfP preparation and fish transfer, were performed under low-light conditions. After incubation, larvae were rinsed thoroughly three times in fresh fish water to remove residual NfP and DMSO, then allowed to recover for \SI{24}{\hour} before behavioral testing at \SI{7}{\dpf}. After the experiments, larvae were re-screened for RFP to confirm group identity. RFP-negative siblings served as treatment controls. These experiments complement previous work implicating cerebellar Purkinje cells and cerebellar output neurons in larval zebrafish motor learning \citep{harmonDistinctResponsesPurkinje2017,najacSynapticVarianceAction2023}.
+For ablation experiments, progeny from Tg(ca8:epNtr-tagRFP)\textsuperscript{+/-} outcrosses were screened for RFP expression in the cerebellum at \SI{5}{\dpf}. Ten RFP-positive (Ntr\textsuperscript{+}) and ten RFP-negative (Ntr\textsuperscript{-}) larvae were kept together in the same Petri dish to ensure identical handling. At \SI{6}{\dpf}, most of the water was replaced with \SI{30}{\milli\liter} of \SI{5}{\micro\Molar} NfP solution in fish water containing \SI{0.2}{\percent} DMSO (diluted 1:500 from a \SI{2.5}{\milli\Molar} stock solution). Petri dishes were incubated overnight (\SI{16}{\hour}) at \SI{28}{\degreeCelsius} in complete darkness to prevent NfP photodegradation. All handling steps, including NfP preparation and fish transfer, were performed under low-light conditions. After incubation, larvae were rinsed thoroughly three times in fresh fish water to remove residual NfP and DMSO, then allowed to recover for \SI{24}{\hour} before behavioral testing at \SI{7}{\dpf}. After the experiments, larvae were re-screened for RFP to confirm group identity. RFP-negative siblings served as treatment controls. These experiments complement previous work implicating cerebellar Purkinje cells and cerebellar output neurons in larval zebrafish motor learning.\citep{harmonDistinctResponsesPurkinje2017,najacSynapticVarianceAction2023}
 
 \subsection{Data acquisition and online tracking}
 
@@ -211,6 +244,7 @@ Tail kinematics were tracked online during video acquisition at \SI{700}{\fps}. 
 
 Communication with the Arduino Uno R3 microcontroller boards was handled by a dedicated Sardine module. The start and end of each stimulus (CS and US) were triggered by the microcontrollers and reported back to the host computer over a serial connection. Upon reception of these messages, the C\# software recorded the event identity and a millisecond-resolution system timestamp, enabling subsequent alignment of stimulus events with the camera and tail-tracking data streams.
 
+\methodhead{Quantification and statistical analysis}
 \subsection{Behavioral data preprocessing and synchronization}
 
 Behavioral data were preprocessed offline using custom Python (version~3.13) scripts based on standard scientific libraries. The primary goal of this pipeline was to temporally synchronize three data streams---camera acquisition logs, tail-tracking data, and stimulus event logs---and to provide a clean, annotated dataset for subsequent analysis.

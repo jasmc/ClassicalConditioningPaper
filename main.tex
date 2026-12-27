@@ -1,45 +1,68 @@
 % !TeX program = pdflatex
-\documentclass[9pt,lineno]{elife}
-% Use the onehalfspacing option for 1.5 line spacing
-% Use the doublespacing option for 2.0 line spacing
-
-% Core math and fonts
+% Current Biology working layout using standard LaTeX and a local numeric bibliography.
+\documentclass[10pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-% \usepackage{lmodern} % avoid resetting the default family when using pdfLaTeX
-\usepackage{amsmath}
-\usepackage{amsfonts}
-
-% Units and chemistry
-\usepackage[version=4]{mhchem} % currently unused (\ce{} not in text; comment out if not needed)
-\usepackage{siunitx}           % used extensively: \SI, \SIrange, \si
-
-% Layout and typography
-\usepackage{textcomp}  % probably optional; no explicit textcomp symbols seen
-\usepackage{microtype}
-\microtypesetup{expansion=false}
+\usepackage{amsmath,amsfonts,stix}
+\usepackage[scaled=0.96]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx,textcomp,graphicx,booktabs,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{microtype,csquotes,enumitem}
+\usepackage[letterpaper,left=18.6mm,right=18.6mm,top=22mm,bottom=20mm,headheight=24pt,headsep=13pt,footskip=24pt]{geometry}
+\usepackage{titlesec,fancyhdr,caption}
+\usepackage[switch]{lineno}
+\usepackage[super,sort&compress]{natbib}
+\setcitestyle{super,comma}
+\usepackage{xurl,hyperref}
+\definecolor{ink}{HTML}{1E282A}
+\definecolor{green}{HTML}{007458}
+\definecolor{muted}{HTML}{516367}
+\definecolor{rulegray}{HTML}{BECEC8}
+\definecolor{wash}{HTML}{EAF4EF}
+\hypersetup{colorlinks=true,linkcolor=green,citecolor=green,urlcolor=green,bookmarksnumbered=false}
+\urlstyle{same}
+\newcommand{\FIG}[1]{Figure~\ref{fig:#1}}
+\newcommand{\methodhead}[1]{\section*{#1}}
+\setlength{\columnsep}{6.5mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{2em}
-\hbadness=1500
-\vfuzz=1pt
+\tolerance=2800
+\setlength{\intextsep}{10pt}
+\setlength{\textfloatsep}{13pt}
+\setlength{\dbltextfloatsep}{14pt}
+\setcounter{secnumdepth}{-1}
+\setlist{leftmargin=1.6em,itemsep=2pt,topsep=4pt,parsep=0pt}
 \raggedbottom
-\usepackage{geometry}  % likely configured by elife; no explicit geometry commands used
-% \usepackage{booktabs}  % keep if you have tables elsewhere
-
-% Figures and color
-\usepackage{graphicx}
-\usepackage{caption}
-\usepackage{subcaption} % not yet used in the snippets; keep if you plan sub-Figures
-
-% Hyperlinks and quotes
-\usepackage{hyperref}
-\usepackage{csquotes}   % \enquote{} etc. not used yet; optional
-
-
-\usepackage{todonotes}
-
-
-\hypersetup{colorlinks=true, allcolors=blue}
-
+\widowpenalty=8000 \clubpenalty=8000
+\titleformat{\section}{\bfseries\color{green}\fontsize{11}{13}\selectfont}{}{0pt}{\MakeUppercase}
+\titleformat{\subsection}{\bfseries\raggedright\fontsize{10.5}{12.5}\selectfont}{}{0pt}{}
+\titleformat{\subsubsection}{\bfseries\itshape\raggedright}{}{0pt}{}
+\titleformat{\paragraph}[runin]{\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{3pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{0.45em}
+\captionsetup{font=small,labelfont={bf,color=green},labelsep=period,singlelinecheck=false,skip=4pt}
+\setlength{\bibsep}{4.2pt}
+\renewcommand{\bibfont}{\fontsize{8.6}{10.6}\selectfont}
+\renewcommand{\bibnumfmt}[1]{\textbf{#1.}}
+\renewcommand{\bibsection}{\section*{References}}
+\bibliographystyle{current-biology}
+\renewcommand{\linenumberfont}{\sffamily\color{muted}\fontsize{6}{7}\selectfont}
+\modulolinenumbers[5]
+\setlength{\linenumbersep}{7pt}
+\newcommand{\runningtopic}{Article}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\bfseries\color{green}\fontsize{15}{16}\selectfont Current Biology\hspace{9pt}{\fontsize{8}{10}\selectfont\color{muted}DRAFT}}
+\fancyhead[R]{\color{ink}\bfseries\large\runningtopic}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{green}\leaders\hrule height 1.2pt\hfill}}
+\fancyfoot[L]{\footnotesize\color{muted}Contradan\c{c}as and Orger\hspace{8pt}\textbar\hspace{8pt}Trace conditioning in larval zebrafish}
+\fancyfoot[R]{\footnotesize\color{muted}Manuscript draft\hspace{12pt}\textbf{\color{ink}\thepage}}
+\newcommand{\starheading}{STAR\texorpdfstring{\(\bigstar\)}{*}Methods}
+\newcommand{\proofnote}[1]{{\color{muted}\small\itshape #1\par}}
 \sisetup{detect-all}
 \DeclareSIUnit\Molar{M}
 \DeclareSIUnit\dpf{dpf}
@@ -53,25 +76,27 @@
   }%
 }
 
-% \usepackage{todonotes}
-
-%* Article setup
-% region Article setup
-\title{Establishing Trace Conditioning in Head-Fixed Larval Zebrafish Reveals Predictive Motor Suppression}
-
-\author[1*]{Joaquim A.S.M. Contradanças}
-\author[1]{Michael B. Orger}
-\affil[1]{Champalimaud Research, Champalimaud Foundation, Lisbon, Portugal.}
-
-\corr{joaquim.contradancas@research.fchampalimaud.org}{JASMC}
-% endregion
-
 \begin{document}
-
-% region Abstract
-%* Abstract
 \input{sections/1_Abstract.tex}
-% endregion
+\color{ink}
+\twocolumn[{\raggedright
+{\bfseries\fontsize{21.5}{24.6}\selectfont Establishing Trace Conditioning in\\Head-Fixed Larval Zebrafish Reveals\\Predictive Motor Suppression\par}
+\vspace{11pt}
+{\bfseries\fontsize{11}{13}\selectfont Joaquim A.S.M. Contradanças\textsuperscript{1*}, Michael B. Orger\textsuperscript{1}\par}
+\vspace{3pt}
+{\color{muted}\fontsize{8.7}{10.7}\selectfont \textsuperscript{1}Champalimaud Research, Champalimaud Foundation, Lisbon, Portugal.\par
+*Correspondence: \href{mailto:joaquim.contradancas@research.fchampalimaud.org}{joaquim.contradancas@research.fchampalimaud.org} (JASMC)\par}
+\vspace{16pt}
+{\bfseries\color{green}\fontsize{11}{13}\selectfont SUMMARY\par}
+\vspace{5pt}
+{\fontsize{10.2}{13.1}\selectfont\bfseries \articlesummary\par}
+\vspace{7pt}
+{\small\color{muted}\articlekeywords\par}
+\vspace{9pt}
+{\color{rulegray}\hrule height 0.6pt}
+\vspace{13pt}
+}]
+\linenumbers
 
 % region Introduction
 %* Introduction
@@ -91,69 +116,53 @@
 % \input{sections/6_Results_4.tex}
 % \input{sections/7_Results_5.tex}
 
-
-
 % region Figures
 
 % region Figure 1
-\begin{figure}
-  \begin{fullwidth}
-
+\begin{figure*}[!t]
     \includeoptionalfigure{0.95}{Sections/Figures/Fig1/Fig1_test1.png}
 
     \caption{\textbf{Conditioning assay and individual behavioral readout (planned panels).} (A) Head-fixed preparation and stimulus sources. (B) Trial phases and Delay, 3sTrace, 10sTrace, and unpaired-control contingencies; the 3sTrace US time must be reconciled with the recorded protocol before artwork is finalized. (C) Measured tail angle. (D) Measured frame-level tail-movement vigor from the same fish and trials as C, with the selected metric identified. (E--G) Separate single-fish, trial-by-time signed log-vigor heatmaps for Delay (E), 3sTrace (F), and unpaired control (G). The current E review image also contains a control candidate for G; it is not a completed E--G composite. Example identities, metric, trial selection, and panel artwork remain under review.
     }
     \label{fig:fig1}
-  \end{fullwidth}
-\end{figure}
+\end{figure*}
 % endregion Figure 1
 
 % region Figure 2
-\begin{figure}
-  \begin{fullwidth}
+\begin{figure*}[!t]
     \includeoptionalfigure{0.85}{Sections/Figures/Fig2/Fig2_test1.png}
     \caption{\textbf{Population response across conditioning contingencies (planned panels).} Columns compare each paired group with its matched unpaired control: Delay (A,D,G), 3sTrace (B,E,H), and 10sTrace (C,F,I). (A--C) CS-aligned, movement-conditional scaled-vigor heatmaps, with contributing-fish coverage reported separately in Supplementary Figure 5. (D--F) Fish-level response-to-pre-CS-baseline vigor ratios for Late Pre-Train (global CS trials 10--14), Early Test (65--69), and Late Test (90--94). (G--I) Trial-resolved ratios across global CS trials 5--94. Heatmap colors and response ratios are different measures. Only the Delay column has current review renderings; cohort, metric, response window, and inferential annotations require approval before population claims are finalized. The 10sTrace comparison remains inconclusive.
     }
     \label{fig:fig2}
-  \end{fullwidth}
-\end{figure}
+\end{figure*}
 % endregion Figure 2
 
 % region Figure 3
-\begin{figure}
-  \begin{fullwidth}
+\begin{figure*}[!t]
     \includeoptionalfigure{0.75}{Sections/Figures/Fig3/Fig3_test1.png}
     \caption{\textbf{Individual response heterogeneity (planned panels; analysis pending).} (A) Eligibility and classification workflow. (B) Continuous score distributions. (C) Threshold, control false positives, uncertainty, and stability. (D) Classifier-positive fractions. (E) Paired Pre-Train-to-Early-Test changes in all eligible fish. (F) Prespecified representative trajectories. (G) All-fish validation. No learner classification or Figure 3 panel has been approved for manuscript interpretation.
     }
     \label{fig:fig3}
-  \end{fullwidth}
-\end{figure}
+\end{figure*}
 % endregion Figure 3
 
-
 % region Figure 4
-\begin{figure}
-  \begin{fullwidth}
+\begin{figure*}[!t]
     \includeoptionalfigure{0.65}{Sections/Figures/Fig4/Fig4_test1.png}
     \caption{\textbf{Conditioned-response dynamics (planned panels; analysis pending).} (A,B) Signed learner-pooled Delay and 3sTrace CS-aligned dynamics. (C) Independent expected-US-aligned comparison after protocol timing is authenticated. (D) Prespecified timing estimates with uncertainty. (E) Direct Delay--3sTrace timing and trace-interval comparison. (F) All-eligible-fish validation. (G) Control, metric, and held-out-trial robustness. The available ten-row condition-wide catch/block draft is a supplementary candidate, not evidence for these learner-pooled panels. Predictive timing requires an independent formal timing result.
     }
     \label{fig:fig4}
-  \end{fullwidth}
-\end{figure}
+\end{figure*}
 % endregion Figure 4
 
-
 % % region Figure 5
-% \begin{figure}
-% \begin{figure}
-% \begin{fullwidth}
+% \begin{figure*}[!t]
 % \includegraphics[width=0.65\linewidth]{Sections/Figures/Fig5.png}
 % \caption{
 % unpaired control ca8% \$\textasciicircum +\$ (N = 6) and ca8\$\textasciicircum-\$ (N = 10); delay ca8\$\textasciicircum +\$ (N = 12) and ca8\$\textasciicircum-\$ (N = 10); trace ca8\$\textasciicircum +\$ (N = 13) and ca8\$\textasciicircum-\$ (N = 9). Exclusion criteria were applied prior to analysis.
 % }
 % \label{fig:fig5}
-% \end{fullwidth}
-% \end{figure}
+% \end{figure*}
 % % endregion Figure 5
 
 
@@ -236,26 +245,13 @@
 
 % endregion
 
-
 % \input{Sections/materialsandmethods.tex}
 
-%* Methods and Materials
-% region Methods and Materials
+\section*{Resource availability}
+\proofnote{Draft check. Lead contact, materials availability, and data and code availability statements have not been supplied.}
 
-\input{sections/Materialsandmethods.tex}
-
-% endregion
-
-% * References
-% region References
-% Ensure bibliography build stability without in-text citations
 \bibliography{main}
 
-% Example citation to ensure at least one \cite command is present
-% Remove or replace with your actual citation as needed
-% \cite{aizenbergCerebellarDependentLearningLarval2011}
-
-% endregion
-
-
+% STAR Methods
+\input{sections/Materialsandmethods.tex}
 \end{document}

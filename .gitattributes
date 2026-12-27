@@ -5,3 +5,10 @@
 *.cls text eol=lf
 *.sty text eol=lf
 *.md text eol=lf
+.githooks/* text eol=lf
+scripts/*.py text eol=lf
+scripts/*.ps1 text eol=lf
+figures/*.pdf binary
+figures/*.png binary
+figures/*.jpg binary
+figures/*.jpeg binary

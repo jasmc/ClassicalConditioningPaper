@@ -4,22 +4,61 @@ For every new or resumed task, read the [shared startup procedure](../Analysis/d
 
 The Windows D:\ drive and the physical paper raw-data HDD are permanently read-only, including mount aliases. Read evidence there or copy it out. Keep every generated file, rename, move and deletion off that drive.
 
-On the author's Windows PC, consume current figure packages through F:\Analysis + Paper and current processed data through F:\Analysis + Paper\Processed Data. The Analysis checkout owns the PC cutover manifest. JOAQUIM retains older material pending review.
+Use the supplied Analysis checkout or locate the sibling `Analysis` or `ClassicalConditioning`. Confirm its identity from the [paper index](../Analysis/docs/paper/README.md), Methods and selection records. Resolve `../Analysis/` links against that verified checkout when its name differs. Check the [current storage record](../Analysis/docs/project-maintenance/storage.md) for historical sources.
 
 Before the first durable write, choose the physical destination from the sibling Analysis checkout's [output routing table](../Analysis/docs/project-maintenance/structure.md#routing-generated-outputs). Keep active manuscript inputs in Manuscript and record the producing Manuscript revision when registering an export through Analysis's chat-artifact-review skill.
 
 For current numerical statements and data-bearing artwork, verify the inputs and producer lineage against the [applicable approved processing policy](../Analysis/docs/paper/decisions.md#valid-processed-data-for-current-analyses--6-december-2026). Record older results as historical and flag missing producer lineage.
 
-Start at `main.tex` and follow its active inputs under `sections/`. Its bibliography command loads `main.bib`. Preserve manual changes and draft placeholders.
+## Start with the request
 
-ClassicalConditioning owns scientific definitions, results and scoped figure selections. The same project can be named Analysis on another computer. Use the supplied analysis checkout when provided; otherwise inspect the sibling ClassicalConditioning or Analysis checkout. Confirm the project from its figure index, Methods and selection records. Resolve ambiguity before attributing a claim. Missing evidence leaves the claim unverified.
+Use [one record per subject](../Analysis/docs/project-maintenance/analysis-and-paper.md#one-record-per-subject) for notes and decisions. Follow the [shared claim and editing procedure](../Analysis/docs/project-maintenance/analysis-and-paper.md#carry-a-result-into-the-manuscript) for reviews and writing. Start at [main.tex](main.tex) and follow its active inputs under `sections/` and [main.bib](main.bib). Keep manual edits, placeholders and commented drafts intact unless the request covers them.
 
-In the combined **Analysis + Paper** Codex project, the shared workflow map lives at `docs/project-maintenance/analysis-and-paper.md` in the analysis checkout. For requested writing, follow the active TeX input, verify scientific statements there against the analysis evidence and edit the corresponding manuscript section here.
+## Files and names
 
-For a named claim review, trace the TeX line to its exact panel, scientific selection, measure, comparator and recorded result. For a handoff, pair the selected export with its matching legend, source identity and approval status. Distinguish proposed panels and active presentation drafts from accepted scientific results.
+Check Git status and existing files, including ignored outputs, before and after the task. Reuse an existing record. Create a permanent file only when its purpose, path and name fit the rules below. Ask the author before adding another permanent file or folder outside this structure. Use lowercase names with hyphens and Git history for revisions. Preserve required names such as `AGENTS.md` and journal dependencies.
+
+| Location | Permitted use |
+|---|---|
+| Root | Active `main.tex`, `main.bib`, required LaTeX dependencies, `AGENTS.md` and Git infrastructure. Keep reusable manuscript automation in `scripts/` and Git hooks in `.githooks/`. |
+| `sections/` | New TeX sections use two digits in reading order and a descriptive name, e.g. `03-results-protocols.tex`. Check the input order in `main.tex` and links in both repositories before any approved rename. |
+| `figures/` | Track one selected export per included figure, e.g. `figure-01.pdf` or `figure-s01.png`. Use the actual format. Before replacement verify the source revision, approval status and matching legend. Keep alternatives and editable artwork in Paper Figures. |
+| `docs/` | Only the four documents below, tracked in Git. Create each only when needed. Any additional document requires author approval. |
+| `build/` | Local, untracked PDFs, auxiliary files and temporary checks. Keep trials under `build/checks/`. Keep the last successful `build/main.pdf` intact on failure and report when it is stale. |
+
+### Approved documents
+
+- `docs/outline.md` holds the section plan and narrative. Link to the relevant Analysis figure records.
+- `docs/notes.md` holds open writing ideas by section. Keep routine comments in chat.
+- `docs/editorial-decisions.md` records author-approved wording, terminology and rationale. Reference the scientific source where needed.
+- `docs/reviews/citations.md` holds lasting citation findings and unresolved reference issues.
+
+Existing exceptions remain in place. Consult `Helpers/` for earlier notes, outlines and [citation findings](Helpers/Citation-review.md) before starting a new record. Avoid parallel copies. Report misplaced files without relocating, untracking or deleting them.
+
+## Local checks and builds
+
+Run from the Manuscript root with Python 3.10+ and Git. On this PC use `..\Analysis\.venv\Scripts\python.exe` for `python` below. Use the build script for drafts, including from an editor. Plain LaTeX commands can still write loose files into the root.
+
+| Command | Purpose |
+|---|---|
+| `python -B scripts/check.py --audit` | Check staged paths. Also report existing exceptions and untracked or ignored files outside `build/`. |
+| `python -B scripts/build.py` | Run pdfLaTeX and BibTeX on clean inputs. Open [the build script](scripts/build.py) for the exact checks. Read the resulting `build/main.pdf` only after a successful run. |
+| `python -B scripts/build.py --release` | Also fail on missing optional graphics. The author still decides release. |
+| `python -B scripts/overleaf.py --commit <full-commit-id>` | List active inputs from a Git commit without contacting Overleaf. Use literal braced TeX paths and explicit figure extensions. |
+| `python -B scripts/test-workflow.py` | Exercise hooks against disposable local repositories under `build/checks/`. No network access is needed. |
+
+Verify `git config --get core.hooksPath` returns `.githooks` on each checkout. Inspect the hooks before enabling them with `git config --local core.hooksPath .githooks`. Keep both executable in Git. The [commit hook](.githooks/pre-commit) runs [the staged check](scripts/check.py) and blocks new violations. Review existing exceptions separately. The push hook repeats the check on the outgoing main commit. A checkout of an older branch uses its older hooks.
+
+## Review and release
 
 For requested citation checks, use [literature review](../Analysis/docs/running-analysis/candidates/literature-review/SKILL.md) and resolve questionable bibliography entries by title and identifier. For disputed claims, use [scientific review](../Analysis/docs/running-analysis/candidates/scientific-review/SKILL.md). When a measure is disputed, spell out each transformation and aggregation in order, naming the unit at each step. Distinguish any similarly named stored alternative and the model from what the panel displays. Keep the [workflow test cases](Helpers/AI-workflow-review.md) separate from the evidence for a new claim.
 
-The four drafts in `Helpers/Agent_Prompts/` are dormant. Reconcile their assumptions against current scoped evidence before any future activation. Begin a requested manuscript pilot with a read-only Figure 2 Results review. Language edits are a separate request.
+The [Figure 2 Results pilot](Helpers/AI-workflow-review.md#figure-2-results-pilot-27-december-2026) found no scoring advantage for an extra checklist. Use the existing shared review procedure. Keep the four drafts in `Helpers/Agent_Prompts/` dormant and automatic drafting disabled. Check current scoped evidence for each review. Language edits are a separate request.
 
-At release, verify required graphics, references, citations, export provenance and rendered PDF. Draft builds can omit optional graphics. Before an explicitly requested Overleaf sync, inspect actual hook configuration, host tools, source commit, path casing and which tracked files the mirror would publish.
+The author adopted the Current Biology working layout on 27 December 2026. It uses the standard LaTeX article class and [local bibliography style](current-biology.bst) with numbered citations in first-use order. This is a custom draft layout. Keep the Summary and keywords in [the opening section](sections/1_Abstract.tex), the resource availability statements before references and the key resources table with [STAR Methods](sections/Materialsandmethods.tex) after references. Report missing details and leave unconfirmed identifiers and statements open. Obtain author review before changing templates.
+
+Direct all builds under `build/` and check for stray files. Report missing optional draft figures. At release, verify all required graphics, references, citations, export provenance and the rendered PDF. The local formatter supports articles and books. Check other entry types before adding them to the bibliography.
+
+An authorized local `main` push to `origin/main` triggers Overleaf sync before GitHub accepts the push. Use `develop` for ongoing work. A request to edit or build does not authorize a push. Before pushing, inspect the [hook](.githooks/pre-push), [sync script](scripts/overleaf.py), tools, exact commit, path casing and remote changes. Only active TeX inputs, bibliography, necessary dependencies and selected graphics may transfer.
+
+The mirror preserves the existing Overleaf spelling `Sections/` when present. New projects use `sections/`. Remote-only files stay untouched. Stop for conflicting edits, missing managed files or removal decisions. Compare both remote tips after a push. If only Overleaf advanced, reconcile GitHub before retrying. Never force a sync or use a hook bypass to resolve a conflict.

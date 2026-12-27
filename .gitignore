@@ -18,3 +18,16 @@
 !*.yaml
 !*.yml
 !*.json
+!/.gitattributes
+!/.githooks/pre-commit
+!/.githooks/pre-push
+!/scripts/*.py
+!/scripts/*.ps1
+!/scripts/*.sh
+!/figures/*.pdf
+!/figures/*.png
+!/figures/*.jpg
+!/figures/*.jpeg
+
+# Exclude the whole tree even when checks produce .tex, .md or .json.
+/build/

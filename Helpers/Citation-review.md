@@ -65,7 +65,7 @@ The Analysis verifier `-m scripts.reviews.evidence verify figure2 --measure log-
 ## Validation
 
 - Compared normalized titles and ordered family names of all 36 unique article identifiers with Crossref. Both books have non-DOI links. BibTeX with `\citation{*}` and the local style emitted all 38 records without warnings.
-- Built from the Manuscript root in a fresh output directory with pdfLaTeX (shell escape disabled, separate job name), BibTeX and three further passes. The 33 distinct auxiliary citation keys, bibliography items and resolved citation keys agreed. The tracked [main.bbl](../main.bbl) matches the fresh build. The style now emits absolute resolver URLs.
+- Built from the Manuscript root in a fresh output directory with pdfLaTeX (shell escape disabled, separate job name), BibTeX and three further passes. The 33 distinct auxiliary citation keys, bibliography items and resolved citation keys agreed. The generated bibliography at revision `7fde1b3` matched the fresh build and used absolute resolver URLs.
 - Compared `pdfinfo -url` on the 22-page draft with the cited entries. All 31 distinct DOI targets and both book URLs were present. No undefined citations or references remained. Four optional figure PNGs were missing and one vertical box overflowed by 3.71 pt. This is a draft citation check only.
 
 ## Unresolved records
