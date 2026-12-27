@@ -42,7 +42,24 @@ The [primary captions](../sections/10-figure-legends.tex) and [v09 captions](../
 
 - [Table 1](../main.tex#L100) uses the [7 December version lock](<../../Paper Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/version-lock.json>). In each assay folder, use `fish-blocks.csv` for early-test medians, `paired-block-changes.csv` for within-fish changes and `block-Holm18.csv` for the two-sided group tests. See [Delay](<../../Paper Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/delay/block-Holm18.csv>), [3 s Trace](<../../Paper Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/trace3/block-Holm18.csv>) and [10 s Trace](<../../Paper Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-event-windows-20261207-v1/trace10/block-Holm18.csv>).
 - [Block methods](../sections/09-star-methods.tex#L81) use fixed windows from the [6 December parent](<../../Paper Figures/Workspace/Figures/figure-02/assembly/versions/figure-02-presentation-289-20261206-v2/fish-trials.parquet>). The [trial analysis](../../Analysis/docs/paper/figures/figure-02/current-methods.md#L8) applies 100 ms margins. Both describe log differences during movement. The [10 s review](../../Analysis/records/scientific-evidence/audits/2026-12-13-workflow.md#unscored-follow-up-for-r06) distinguishes the early-test contrast from change across blocks.
-- The [v09 profile table](<../../Processed Data/paper-behavioral-reanalysis/delay-phase-profiles-20261227-v09/profiles.csv>) supplies 1H. Page 2 of the alternative Figure 2 file holds the individual Trace example. The two-file layout keeps the same Overleaf paths. The original SVGs, legends and scientific selections stay with their respective packages.
+- The [v09 profile table](<../../Processed Data/paper-behavioral-reanalysis/delay-phase-profiles-20261227-v09/profiles.csv>) supplies 1H. The individual Trace example moved from the second page of the alternative Figure 2 export to S11 in both drafts. The original SVGs, legends and scientific selections stay with their respective packages.
+
+### Supplementary figures in the shared proof
+
+The [supplement and captions](../sections/11-supplementary-figures.tex) use provisional numbers for the [27 December working collection](<../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/README.md>). Both drafts show the same exploratory studies. Use the linked manifests to recover the exact source files and numerical runs. The PDFs reproduce the source SVGs using Edge. The two trial volumes are unmodified.
+
+| Draft numbers | Subject and source |
+|---|---|
+| S1, S2, S4 | [Recorded schedule, shared-time schematic and pulse-aligned heatmaps](<../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-trials-20261227-v05/manifest.json>) |
+| S3, S8 | [Individual bouts and one-second pause definition](<../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-recovery-20261227-v02/manifest.json>) |
+| S5 | [Pre-cue swimming and vigor](<../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-swimming-20261227-v01/manifest.json>) |
+| S6, S7 | [Recovery and individual pause thresholds](<../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-recovery-20261227-v04/manifest.json>) |
+| S9, S10 | [Interbout intervals and threshold sensitivity](<../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-intervals-20261227-v03/manifest.json>) |
+| S11 | [3 s Trace example and legend](<../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/supplements/trace-example-20261227-v01/legend.md>) · [source](<../../Paper Figures/Workspace/Figures/figure-02/assembly/studies/supplements/trace-example-20261227-v01/manifest.json>) |
+| S12, S13 | [Control timing checks and cohort differences](<../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/control-us-screen-20261227-v01/README.md>) · [source](<../../Paper Figures/Workspace/Shared Studies/cross-figure-reviews/control-us-screen-20261227-v01/manifest.json>) |
+| S14, S15 | [Control and Delay records for all acquisition cues](<../../Paper Figures/Workspace/Figures/figure-01/assembly/studies/supplements/schedule-and-trials-20261227-v05/Trials.md>) |
+
+Use the latest indexed schedule views. The earlier combined response sheet is represented by its separate bout and heatmap views. S13 is a sensitivity analysis with distinct rosters. It leaves the main Figure 3 decision open.
 
 ### Which later figures belong in both drafts?
 

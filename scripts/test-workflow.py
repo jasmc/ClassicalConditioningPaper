@@ -35,6 +35,7 @@ class Workflow(unittest.TestCase):
         self.origin = self.root / "origin"
         self.mirror = self.root / "mirror"
         self.env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        self.env.pop("MANUSCRIPT_GITHUB_ONLY", None)
         self.env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1",
                         GIT_ALLOW_PROTOCOL="file", GIT_TERMINAL_PROMPT="0",
                         PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"])
@@ -183,6 +184,27 @@ class Workflow(unittest.TestCase):
         before = [self.git("rev-parse", "main", cwd=r) for r in (self.origin, self.mirror)]
         self.git("push", "origin", "main", fail="Remote edit")
         self.assertEqual(before, [self.git("rev-parse", "main", cwd=r) for r in (self.origin, self.mirror)])
+
+    def test_deferred_sync(self):
+        self.git("push", "origin", "main")
+        baseline = self.git("rev-parse", "main")
+        before = self.git("rev-parse", "main", cwd=self.mirror)
+        self.write("main.bib", "new bibliography")
+        self.git("commit", "-am", "draft without marker")
+        self.env["MANUSCRIPT_GITHUB_ONLY"] = "1"
+        self.git("push", "origin", "main", fail="GitHub-only push needs")
+        self.assertEqual(self.git("rev-parse", "main", cwd=self.origin), baseline)
+        self.git("commit", "--allow-empty", "-m", "hold mirror",
+                 "-m", "Overleaf-Deferred-From: " + baseline)
+        self.assertIn("Overleaf untouched", self.git("push", "origin", "main"))
+        self.assertEqual(self.git("rev-parse", "main", cwd=self.origin), self.git("rev-parse", "main"))
+        self.assertEqual(self.git("rev-parse", "main", cwd=self.mirror), before)
+        del self.env["MANUSCRIPT_GITHUB_ONLY"]
+        self.write("sections/01-summary.tex", "next change")
+        self.git("commit", "-am", "resume sync")
+        self.git("push", "origin", "main")
+        self.assertEqual(self.git("show", "main:main.bib", cwd=self.mirror), "new bibliography")
+        self.assertEqual(self.git("show", "main:sections/01-summary.tex", cwd=self.mirror), "next change")
 
     def commit_draft(self, target):
         prefix = "variants/delay-trace/"

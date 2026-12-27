@@ -151,6 +151,20 @@ def sync(directory, commit, prior, package):
     print(f"Overleaf updated to {new} from {commit}. Check the GitHub push separately.")
 
 
+def deferred_from(commit):
+    """Keep the original comparison point through GitHub-only pushes."""
+    if commit == ZERO:
+        return None
+    fields = git("log", "-1", "--format=%(trailers:key=Overleaf-Deferred-From,valueonly)",
+                 commit).decode().strip()
+    if not fields:
+        return None
+    if not re.fullmatch("[0-9a-f]{40}", fields) or fields in (commit, ZERO):
+        raise ValueError("Invalid Overleaf-Deferred-From trailer")
+    git("merge-base", "--is-ancestor", fields, commit)
+    return fields
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", required=True, help="full source commit ID")
@@ -173,7 +187,16 @@ def main():
     prior = {}
     if args.base != ZERO:
         git("merge-base", "--is-ancestor", args.base, args.commit)
-        prior = inputs(args.base, legacy=True)
+    baseline = deferred_from(args.base) or args.base
+    hold = deferred_from(args.commit)
+    if os.environ.get("MANUSCRIPT_GITHUB_ONLY") or hold:
+        if os.environ.get("MANUSCRIPT_GITHUB_ONLY") != "1" or hold != baseline:
+            raise ValueError("GitHub-only push needs MANUSCRIPT_GITHUB_ONLY=1 and "
+                             f"Overleaf-Deferred-From: {baseline}")
+        print(f"GitHub only. Overleaf untouched. Retained comparison base {baseline}.")
+        return
+    if baseline != ZERO:
+        prior = inputs(baseline, legacy=True)
     with tempfile.TemporaryDirectory(dir=checks_dir(ROOT), prefix="sync-") as directory:
         sync(directory, args.commit, prior, package)
 

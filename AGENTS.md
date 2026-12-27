@@ -65,6 +65,10 @@ Only switch at the author's request. Build both drafts, check the intended proof
 
 On the next authorized push, the hook compares the previous GitHub commit's own selection with the outgoing commit's selection. Only the selected inputs travel to Overleaf at their ordinary paths. The selector and variant directory stay in Git. Review any online edits, deletions or changes to the managed file set before proceeding. A preview flag cannot override publication.
 
+## An explicitly requested GitHub-only push
+
+Keep the normal hooks enabled. For a push that the author wants held back from Overleaf, add a final commit trailer `Overleaf-Deferred-From: <full-id>` with the previous GitHub main ID. If that tip already carries the trailer, repeat its original ID. Set `MANUSCRIPT_GITHUB_ONLY=1` for that push only and clear it immediately afterwards. Both signals must agree or the hook stops. Verify the GitHub tip and the hook's hold message. The next ordinary authorized main push compares the selected files against that retained base, so deferred changes and online conflicts are checked together.
+
 ## Review and release
 
 For requested citation checks, use [literature review](../Analysis/docs/running-analysis/candidates/literature-review/SKILL.md) and resolve questionable bibliography entries by title and identifier. For disputed claims, use [scientific review](../Analysis/docs/running-analysis/candidates/scientific-review/SKILL.md). When a measure is disputed, spell out each transformation and aggregation in order, naming the unit at each step. Distinguish any similarly named stored alternative and the model from what the panel displays. Keep the [workflow test cases](../Analysis/records/scientific-evidence/audits/2026-12-13-workflow.md#manuscript-ai-review-checks) separate from the evidence for a new claim.
