@@ -4,7 +4,65 @@ Use the [outline](outline.md) for reading order and [one record per subject](../
 
 ## Discussion sources
 
-For learning, vigor, the trace gap and timing, open the [thesis discussion points](<../../Paper Figures/Workspace/Shared Studies/studies/thesis-discussion/study.md>). Check each interpretation against the [current topic guide and evidence](../../Analysis/docs/paper/review.md) before drafting. Keep new scientific questions with their existing topic.
+These are writing prompts for [08 Discussion](../sections/08-discussion.tex), drawn from Chapter 3 and the General Discussion in the [June 2025 thesis notes](<../../Paper Figures/Workspace/Shared Studies/studies/thesis-discussion/study.md>). Pages refer to the thesis PDF. Check each idea against the [current evidence](../../Analysis/docs/paper/review.md) and the [drafting pause](#drafting-pause) before using it as a claim.
+
+### Primary narrative
+
+1. **Start with the preparation and examples.** Explain [what vigor captures](#what-vigor-captures) and what a quiet interval leaves unknown.
+2. **Compare populations by measure.** For each readout, follow [Delay](#delay), [3 s Trace](#3-s-trace) and [10 s Trace](#10-s-trace) in order. Ask [what changed in each group](#what-changed-in-each-group) before comparing assays.
+3. **Close with the limits of the comparison.** Address [training and individual variation](#training-and-individual-variation), then [what the gaps can tell us](#what-the-gaps-can-tell-us).
+
+### Delay–Trace narrative
+
+1. **Establish [Delay](#delay) first.** Move from the example to the paired and control populations. Explain [vigor](#what-vigor-captures) and [alternative explanations](#what-changed-in-each-group) here.
+2. **Introduce the gap.** Ask what persists after cue offset in [3 s Trace](#3-s-trace). Then assess [10 s Trace](#10-s-trace) against its own controls.
+3. **Close with [what the gaps can tell us](#what-the-gaps-can-tell-us).** Explain why the two comparisons cannot establish a learning threshold. Apply the same [limits on individual and training claims](#training-and-individual-variation).
+
+### What vigor captures
+
+- Could weaker movements coexist with more frequent bouts or more time swimming? Separate the three measures. (pp. 88, 115–116)
+- A motionless interval has no within-bout vigor estimate. Could a vigor-only analysis miss the strongest suppression? (pp. 93–94, 130–131)
+- Did priming make a change easier to detect, or could greater initial activity have affected learning? (pp. 118–119, 170–171)
+- Could restraint limit escape and help explain why other preparations show increased movement or a slower heart rate? (pp. 122–123, 169–170)
+
+### What changed in each group
+
+- In Delay and 3 s Trace, did paired fish move less vigorously after training? Did controls move more vigorously during the cue? (pp. 103–105, 119)
+- Compare each group’s change from before training to early test. How much does each contribute to the difference between groups? (pp. 94, 102–103)
+- Could chance cue–pulse overlaps or the training context influence the unpaired response? (pp. 110, 129, 173)
+- Could fish anticipate the still period that follows the evoked burst? Keep this explanation open. (pp. 93, 122–123)
+
+### Delay
+
+- A stationary cue removes the spatial information in a moving light. When cue offset and the expected pulse nearly coincide, which event could explain recovery? (pp. 81, 121)
+
+### 3 s Trace
+
+- Did suppression persist after the light went out, or did it deepen during the gap? Distinguish those explanations before discussing anticipation. (pp. 102, 112, 120)
+
+### 10 s Trace
+
+- Consider pre-training differences alongside early test. Weak group separation and selected examples leave the longest learnable interval unresolved. (pp. 105, 110, 120–121)
+
+### Training and individual variation
+
+- How do trial grouping and statistical sensitivity affect the first detectable difference? Avoid naming an exact acquisition trial. (pp. 107–109, 119–120)
+- Could declining suppression during testing reflect a change in expression while the association persists? (pp. 79, 102–103, 119)
+- Activity requirements can favor fish that continue swimming. Individual examples cannot estimate the fraction that learned. (pp. 110, 125, 130, 171)
+
+### What the gaps can tell us
+
+- Check the window definitions. The thesis compared cue plus gap at 3 s with gap alone at 10 s. Time to the next cue differed too. Use the current paper’s definitions and account for shared controls and partial reinforcement. (pp. 103, 172)
+- What information about the cue could persist during the gap and guide movement? Leave this as a question until the timing evidence is settled. (pp. 174, 177)
+
+### Questions to revisit after figure review
+
+- **Timing.** Separate onset, strongest suppression and recovery. Did they shift together? (pp. 100–102, 120)
+- **Individual timing.** Could a broad average reflect imprecise timing within fish or precise responses at different times across fish? (pp. 110, 124–125)
+- **Catch trials.** Examine responses without the evoked burst. Could pooling catches conceal changes over training? (pp. 111–112, 131)
+- **Cue extension.** Would extending the cue on catch trials separate recovery at light offset from recovery at the expected pulse? (pp. 171–172)
+- **Training history.** Would gradually lengthening the gap change learning compared with starting at the full gap? (pp. 86, 120, 172)
+- **Other readouts.** Could eye movements, heart rate or bout structure reveal changes that vigor misses? (pp. 173–174)
 
 ## Drafting pause
 
