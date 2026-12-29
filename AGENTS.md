@@ -30,7 +30,7 @@ Check Git status and existing files, including ignored outputs, before and after
 ### Approved documents
 
 - [docs/outline.md](docs/outline.md) holds the section plan and narrative. Link to the relevant Analysis figure records.
-- [docs/notes.md](docs/notes.md) holds open writing ideas by section. Keep routine comments in chat.
+- [docs/notes.md](docs/notes.md) holds open writing ideas by section. For the Discussion, start with the [primary order](docs/notes.md#primary-narrative) or [Delay–Trace order](docs/notes.md#delaytrace-narrative). Update the shared question once. Follow the [drafting pause](docs/notes.md#drafting-pause) and [evidence by topic](../Analysis/docs/paper/review.md). Keep routine comments in chat.
 - [docs/editorial-decisions.md](docs/editorial-decisions.md) records author-approved wording, terminology and rationale. Reference the scientific source where needed.
 - [docs/reviews/citations.md](docs/reviews/citations.md) holds lasting citation findings and unresolved reference issues.
 
@@ -75,7 +75,7 @@ For requested citation checks, use [literature review](../Analysis/docs/running-
 
 The [Figure 2 Results pilot](../Analysis/records/scientific-evidence/audits/2026-12-13-workflow.md#figure-2-results-pilot-27-december-2026) found no scoring advantage for an extra checklist. Use the existing shared review procedure. Keep automatic drafting disabled. The original reviewer prompts are historical material only. Check current scoped evidence for each review. Language edits are a separate request.
 
-The author adopted the Current Biology working layout on 27 December 2026. It uses the standard LaTeX article class and [local bibliography style](current-biology.bst) with numbered citations in first-use order. This is a custom draft layout. Keep the Summary and keywords in [the opening section](sections/01-summary.tex), the resource availability statements before references and the key resources table with [STAR Methods](sections/09-star-methods.tex) after references. Report missing details and leave unconfirmed identifiers and statements open. Obtain author review before changing templates.
+Follow the [approved Current Biology working layout](docs/editorial-decisions.md#27-december-2026--current-biology-working-draft). Check the [opening section](sections/01-summary.tex), resource availability, [bibliography style](current-biology.bst) and [STAR Methods](sections/09-star-methods.tex) against that decision before a layout change. Report missing details and leave unconfirmed identifiers and statements open. Obtain author review before changing templates.
 
 Direct all builds under `build/` and check for stray files. Report missing optional draft figures. At release, verify all required graphics, references, citations, export provenance and the rendered PDF. The local formatter supports articles and books. Check other entry types before adding them to the bibliography.
 
