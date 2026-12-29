@@ -97,25 +97,7 @@
 \vspace{13pt}
 }]
 \linenumbers
-\begin{table*}[t]
-\centering\small
-\caption{\textbf{Vigor during early test and its change from pre-training.} Entries are group medians in natural-log units, with contributing fish in parentheses. Each change is computed within a fish before taking the group median.}
-\label{tab:blocks}
-\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
-\toprule
-& \multicolumn{3}{c}{Early test} & \multicolumn{3}{c}{Early test minus pre-training}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Assay & Paired & Control & \(p\) & Paired & Control & \(p\)\\
-\midrule
-Delay & \(-0.125\) (33) & \(+0.007\) (26) & \(2.21\times10^{-9}\) & \(-0.112\) (31) & \(+0.005\) (24) & \(7.87\times10^{-6}\)\\
-3~s Trace & \(-0.030\) (111) & \(+0.030\) (70) & \(5.66\times10^{-7}\) & \(-0.043\) (107) & \(-0.002\) (69) & \(0.016\)\\
-10~s Trace & \(-0.027\) (18) & \(+0.039\) (23) & \(0.027\) & \(-0.026\) (17) & \(+0.024\) (23) & \(0.105\)\\
-\bottomrule
-\end{tabular*}\endgroup
-\par\smallskip\raggedright\footnotesize
-Two-sided Brunner--Munzel tests compare the ordering of fish scores between groups. We adjusted \(p\) values across 18 tests within each assay using Holm's method. The change comparisons are additional to the brackets in the figures. None of these tests compares gap lengths directly.
-\end{table*}
+\input{sections/04-results-population.tex}
 % region Introduction
 %* Introduction
 \input{sections/02-introduction.tex}
@@ -129,7 +111,7 @@ Two-sided Brunner--Munzel tests compare the ordering of fish scores between grou
 \input{sections/03-results-protocols.tex}
 
 % Population comparisons use the provisional December roster.
-\input{sections/04-results-population.tex}
+\populationresults
 % \input{sections/05-results-learner-classification.tex} % Unrevised notes, not manuscript prose.
 % \input{sections/06-results-response-dynamics.tex}
 % \input{sections/07-results-mechanisms-and-memory.tex}

@@ -121,13 +121,27 @@ The display clips values beyond the axes. A blank trace alone cannot establish i
 \fi
 \clearpage
 
-\supphead{12}{Time since the previous pulse in Control trials}
-\begin{center}
-\includegraphics[width=171mm]{figures/figure-s12.pdf}
-\end{center}
-We repeated the population analysis after omitting Control training trials with less than 30 or 45~s between the preceding pulse onset and cue onset. The filters preserve scheduled trial numbers. Pre-training and testing are unchanged.
+\supphead{12}{Group differences and changes from pre-training}
+% Sheet 720 x 367.92 bp, bound to the primary S12 vector export.
+% Reuse each assay's own horizontal axis under both plots. The source has
+% common y labels in column 1. Use the same physical scale for every crop.
+\begingroup
+\setlength{\parskip}{3pt}
+\newcommand{\contrastcrop}[4]{\includegraphics[viewport=#1 #2 #3 #4,clip,scale=.95]{figures/figure-s12.pdf}}
+\newcommand{\contrastpair}[2]{%
+\noindent\hbox to \linewidth{\hfil
+\vbox{\offinterlineskip
+\hbox{\contrastcrop{0}{190.92}{26}{367.92}\contrastcrop{#1}{190.92}{#2}{367.92}}%
+\hbox{\phantom{\contrastcrop{0}{0}{26}{20.87}}\contrastcrop{#1}{0}{#2}{20.87}}}%
+\hfil\contrastcrop{0}{0}{26}{187.92}\contrastcrop{#1}{0}{#2}{187.92}\hfil}\par}
+\contrastpair{26}{255}
+\contrastpair{258.50}{487.50}
+\contrastpair{491.01}{720}
+\endgroup
 
-\textbf{a} Control training heatmaps in each assay. Counts give the median number of contributing fish per cell. \textbf{b} Median response minus baseline log vigor in controls. \textbf{c} Fitted Control minus paired contrasts at a common baseline. Ticks indicate when the simultaneous 95\% band excludes zero within a particular analysis. They do not compare the filters directly.
+Each row shows one assay in Figure~\ref{fig:fig2}. The left column shows the control minus paired gap. The right subtracts the mean gap across the ten pre-training cues. Dotted lines separate phases.
+
+Colored curves show fitted differences at a common baseline. Gray curves show differences between means of observed log scores. Shading gives simultaneous 95\% bands across both columns within each assay and method. The dashed blue line shows an exploratory generalized additive mixed model in Delay.
 
 \clearpage
 

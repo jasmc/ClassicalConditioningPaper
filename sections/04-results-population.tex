@@ -1,11 +1,35 @@
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Vigor during early test and its change from pre-training.} Entries are group medians in natural-log units, with contributing fish in parentheses. Each change is computed within a fish before taking the group median.}
+\label{tab:blocks}
+\begingroup\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Early test} & \multicolumn{3}{c}{Early test minus pre-training}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Assay & Paired & Control & \(p\) & Paired & Control & \(p\)\\
+\midrule
+Delay & \(-0.103\) (33) & \(-0.001\) (26) & \(1.29\times10^{-7}\) & \(-0.122\) (31) & \(+0.011\) (24) & \(8.55\times10^{-6}\)\\
+3~s Trace & \(-0.049\) (78) & \(+0.036\) (70) & \(1.58\times10^{-9}\) & \(-0.094\) (75) & \(-0.001\) (69) & \(0.00112\)\\
+10~s Trace & \(-0.025\) (18) & \(+0.046\) (23) & \(0.0234\) & \(-0.027\) (17) & \(+0.024\) (23) & \(0.0653\)\\
+\bottomrule
+\end{tabular*}\endgroup
+\par\smallskip\raggedright\footnotesize
+Two-sided Brunner--Munzel tests compare the ordering of fish scores between groups. We adjusted \(p\) values across 18 tests within each assay using Holm's method. The change comparisons are additional to the brackets in the figures. None of these tests compares gap lengths directly.
+\end{table*}
+
+\newcommand{\populationresults}{%
 \subsection{Changes from pre-training to early test}
 
-We compared the last five pre-training cues (PT) with the first five test cues (ET). The heatmaps show how responses varied over the session. For inference we returned to the individual fish, summarizing each block separately and calculating the change only for fish with scores in both blocks (Table~\ref{tab:blocks}). All comparisons use a provisional cohort pending review of whole-fish inclusion.
+We asked whether the same fish changed their response to the cue after training. We compared the last five pre-training cues (PT) with the first five test cues (ET), using fish with a score in both blocks (Table~\ref{tab:blocks}). Whole-fish inclusion remains provisional.
 
-In Delay, the median within-fish change was \(-0.112\) log units in the paired group and \(+0.005\) in controls. Of the 31 paired fish contributing to both blocks, 29 had lower scores at early test. The shift in scores differed between groups. The corresponding change in 3~s Trace was also more negative in the paired group than in controls. In this assay, the response window included the three seconds after the cue had ended.
+In Delay, 28 of 31 paired fish had lower vigor scores at early test. The median change was \(-0.122\) log units in paired fish and \(+0.011\) in controls. In fully reinforced 3~s Trace, 56 of 75 paired fish had lower scores. The median change was \(-0.094\) in paired fish and \(-0.001\) in 69 controls (adjusted \(p=0.00112\)). The response window included the cue and most of the gap. These comparisons do not locate the change within that window.
 
-The 10~s Trace result depended on the question asked. Paired fish had lower scores than controls at early test (adjusted \(p=0.027\)). When we compared changes from pre-training, only 17 paired fish and 23 controls contributed, and the difference was uncertain (adjusted \(p=0.105\)). The first comparison describes the groups at test. The second asks whether the groups changed differently over training.
+At 10~s, paired fish had lower scores than controls at early test (adjusted \(p=0.0234\)). The comparison of changes from pre-training was inconclusive (17 paired fish, 23 controls, adjusted \(p=0.0653\)).
 
 \subsection{Responses over successive cues}
 
-In Delay and 3~s Trace, the trial plots show separation of the groups during training that extends into early testing. By the final five test cues, median scores in the paired groups were close to zero (\(+0.007\) in Delay and \(+0.018\) in 3~s Trace). The fish contributing to each block varied. The time courses describe a reduction in the group difference during testing but cannot establish the trial on which an individual acquired or lost a response.
+In Delay and 3~s Trace, the fitted groups separated during training and remained distinguishable for several test cues (\FIG{fig2}g,h). Marks indicate where the smoothed or unsmoothed simultaneous band for the group gap excludes zero. A second question is how much that gap changed from its pre-training average (Figure S12). In 3~s Trace the smoothed band for this change included zero throughout testing. At the first test cue, the control minus paired gap was \(0.111\) log units (simultaneous 95\% interval \(0.024\) to \(0.198\)). Its change from pre-training was \(0.074\) (\(-0.011\) to \(0.158\)). The unsmoothed change excluded zero on the first four test cues.
+
+During the final five test cues, median scores in the paired groups were \(+0.017\) in Delay and \(+0.024\) in 3~s Trace. Among the 27 Delay fish with both scores, the early-to-late sign test was sensitive to the window margins (adjusted \(p=0.0197\) with 100~ms margins and \(p=0.0770\) without them). Contributors varied by trial. These analyses cannot date learning or extinction in individual fish.
+}

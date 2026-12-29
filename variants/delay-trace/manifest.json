@@ -1,8 +1,14 @@
 {
   "overleaf": "main",
   "replace": [
-    "sections/10-figure-legends.tex",
     "figures/figure-01.pdf",
-    "figures/figure-02.pdf"
+    "figures/figure-02.pdf",
+    "figures/figure-s12.pdf",
+    "sections/03-results-protocols.tex",
+    "sections/04-results-population.tex",
+    "sections/08-discussion.tex",
+    "sections/09-star-methods.tex",
+    "sections/10-figure-legends.tex",
+    "sections/11-supplementary-figures.tex"
   ]
 }
